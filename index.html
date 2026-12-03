@@ -302,13 +302,20 @@ select{background-color:var(--nw-soft,#eceef1)}
     <p class="hint" data-i="hintMove">"نقل للجاهزة" يحذف الباص من المتعطلة ويضيفه للجاهزة.</p>
   </div>
 
+  <div class="card" id="supCard">
+    <div class="sec"><b data-i="sSup">6- بلاغات حافلات الإسناد المفتوحة</b><span class="act badge bad" id="supBadge">0</span></div>
+    <div id="supList"><p class="hint" data-i="supLoading">جاري تحميل البلاغات...</p></div>
+    <div class="foot" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn light sm" onclick="loadSupport(true)" data-i="supRefresh">↻ تحديث</button><a class="btn light sm" href="https://hanode40-sketch.github.io/trip/#log" target="_blank" rel="noopener" data-i="supOpenLog">📝 فتح سجل حافلات الإسناد</a></div>
+    <p class="hint" data-i="hintSup">البلاغات اللي ما انغلقت تنتقل تلقائياً للوردية القادمة كمهام مفتوحة — اكتب آخر وضع لكل بلاغ في الملاحظة.</p>
+  </div>
+
   <div class="card">
-    <div class="sec"><b data-i="s5">6- ملاحظات</b></div>
+    <div class="sec"><b data-i="s5">7- ملاحظات</b></div>
     <textarea id="notes" data-ph="phNotes" placeholder="ملاحظات، مهام معلّقة، تعليمات للوردية القادمة..."></textarea>
   </div>
 
   <div class="card">
-    <div class="sec"><b data-i="s6">7- التأكيد</b></div>
+    <div class="sec"><b data-i="s6">8- التأكيد</b></div>
     <label class="ack"><input type="checkbox" id="ackFrom">
       <span data-i="ackFrom">أقر أنا المسلِّم بصحة البيانات أعلاه وتسليمها للوردية القادمة</span></label>
     <div id="formStatus" class="status hidden"></div>
@@ -397,8 +404,8 @@ ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم وا�
  stReady:'باص جاهز',stBroken:'باص متعطل',stDev:'جهاز',s1:'1- بيانات المرحّلين',lFrom:'المرحّل المسلِّم',lEmpId:'الرقم الوظيفي',phAuto:'يُعبّى تلقائياً',
  phFromName:'اكتب اسم المسلِّم',lTo:'المرحّل المستلِم',phToName:'اكتب اسم المستلِم',hintPeople:'المسلِّم هو الموظف المسجّل دخول ولا يمكن تغييره. المستلِم يأكد اسمه بنفسه عند فتح الملف.',
  s2:'2- الأجهزة',addDev:'+ إضافة جهاز',s3:'3- الباصات الجاهزة',lBus:'رقم الحافلة',phReady:'رقم الحافلة — أكثر من رقم افصل بمسافة أو شرطة',add:'إضافة',
- sSpare:'4- حافلات الاسبير المتواجدة',stSpare:'اسبير',hintSpare:'الحافلات الاحتياطية الموجودة في الكراج وغير مخصصة لرحلة.',dSpare:'حافلات الاسبير',waSpare:'اسبير',bSpare:'اسبير',tInOther:'موجودة في قائمة أخرى: ',s4:'5- الباصات المتعطلة',addBus:'+ إضافة باص متعطل',hintMove:'"نقل للجاهزة" يحذف الباص من المتعطلة ويضيفه للجاهزة.',s5:'6- ملاحظات',phNotes:'ملاحظات، مهام معلّقة، تعليمات للوردية القادمة...',
- s6:'7- التأكيد',ackFrom:'أقر أنا المسلِّم بصحة البيانات أعلاه وتسليمها للوردية القادمة',hintPdf:'بعد الحفظ يطلع ملف PDF ترسله للمستلِم. أول ما يفتحه ويضغط على أي مكان فيه، ينفتح البرنامج ويأكد الاستلام، وينحفظ اسمه ووقت الاستلام.',
+ sSpare:'4- حافلات الاسبير المتواجدة',stSpare:'اسبير',hintSpare:'الحافلات الاحتياطية الموجودة في الكراج وغير مخصصة لرحلة.',dSpare:'حافلات الاسبير',waSpare:'اسبير',bSpare:'اسبير',tInOther:'موجودة في قائمة أخرى: ',s4:'5- الباصات المتعطلة',addBus:'+ إضافة باص متعطل',hintMove:'"نقل للجاهزة" يحذف الباص من المتعطلة ويضيفه للجاهزة.',s5:'7- ملاحظات',phNotes:'ملاحظات، مهام معلّقة، تعليمات للوردية القادمة...',sSup:'6- بلاغات حافلات الإسناد المفتوحة',supLoading:'جاري تحميل البلاغات...',supRefresh:'↻ تحديث',supOpenLog:'📝 فتح سجل حافلات الإسناد',hintSup:'البلاغات اللي ما انغلقت تنتقل تلقائياً للوردية القادمة كمهام مفتوحة — اكتب آخر وضع لكل بلاغ في الملاحظة.',supNone:'✅ ما فيه بلاغات حافلات إسناد مفتوحة',supFail:'تعذّر تحميل البلاغات — اضغط تحديث',supNoSrv:'بلاغات حافلات الإسناد غير مفعّلة في السيرفر بعد',supBroken:'المتعطلة',supSup:'الإسناد',supSince:'التعطل',supArr:'وصلت الموقع',supNotArr:'لم تصل بعد',supBy:'فتحه',supPh:'آخر وضع للبلاغ (اختياري) — مثلاً: بانتظار السطحة',dSup:'بلاغات حافلات الإسناد المفتوحة',dDuty:'الواجب',dState:'الوضع',waSup:'بلاغ إسناد مفتوح',supOther:'بلاغات مفتوحة في كراجات أخرى',
+ s6:'8- التأكيد',ackFrom:'أقر أنا المسلِّم بصحة البيانات أعلاه وتسليمها للوردية القادمة',hintPdf:'بعد الحفظ يطلع ملف PDF ترسله للمستلِم. أول ما يفتحه ويضغط على أي مكان فيه، ينفتح البرنامج ويأكد الاستلام، وينحفظ اسمه ووقت الاستلام.',
  send:'حفظ وإرسال التسليم',newBtn:'تسليم جديد',logTitle:'سجل التسليمات',phSearch:'بحث بالاسم أو رقم الحافلة أو التاريخ',exportCsv:'تصدير CSV',
  driveTitle:'ربط Google Drive',lScript:'رابط Google Apps Script (Web App)',save:'حفظ',hintDrive:'الربط ضروري لتأكيد الاستلام: التسليم ينحفظ على Drive، والمستلِم يأكد من جواله على نفس السجل.',
  cfLoading:'جاري تحميل التسليم...',cfTitle:'تأكيد الاستلام',lCfName:'اسم المستلِم',phMyName:'اكتب اسمك',lCfNote:'ملاحظة (اختياري)',phCfNote:'مثال: الجهاز اللاسلكي ناقص بطارية',
@@ -434,8 +441,8 @@ en:{pageTitle:'Shift Handover',title:'Shift Handover',subtitle:'',newTab:'New ha
  stReady:'Ready buses',stBroken:'Out of service',stDev:'Devices',s1:'1- Dispatcher information',lFrom:'Handed over by',lEmpId:'Employee ID',phAuto:'Filled automatically',
  phFromName:'Type the sender name',lTo:'Received by',phToName:'Type the receiver name',hintPeople:'The sender is the logged-in employee and cannot be changed. The receiver confirms their own name when opening the file.',
  s2:'2- Devices',addDev:'+ Add device',s3:'3- Ready buses',lBus:'Bus No.',phReady:'Bus number — separate several with a space or dash',add:'Add',
- sSpare:'4- Spare buses available',stSpare:'Spare',hintSpare:'Standby buses present in the garage and not assigned to a trip.',dSpare:'Spare buses',waSpare:'Spare',bSpare:'Spare',tInOther:'Already in another list: ',s4:'5- Out of service buses',addBus:'+ Add out-of-service bus',hintMove:'"Move to ready" removes the bus from out of service and adds it to ready buses.',s5:'6- Notes',phNotes:'Notes, pending tasks, instructions for the next shift...',
- s6:'7- Confirmation',ackFrom:'I, the sender, confirm the above data is correct and hand it over to the next shift',hintPdf:'After saving, a PDF is created for you to send to the receiver. Once they open it and tap anywhere, the tool opens and confirms receipt, recording their name and time.',
+ sSpare:'4- Spare buses available',stSpare:'Spare',hintSpare:'Standby buses present in the garage and not assigned to a trip.',dSpare:'Spare buses',waSpare:'Spare',bSpare:'Spare',tInOther:'Already in another list: ',s4:'5- Out of service buses',addBus:'+ Add out-of-service bus',hintMove:'"Move to ready" removes the bus from out of service and adds it to ready buses.',s5:'7- Notes',phNotes:'Notes, pending tasks, instructions for the next shift...',sSup:'6- Open support-bus reports',supLoading:'Loading reports...',supRefresh:'↻ Refresh',supOpenLog:'📝 Open support bus log',hintSup:'Reports that are not closed carry over to the next shift as open tasks — write the latest status of each report in its note.',supNone:'✅ No open support-bus reports',supFail:'Could not load reports — press Refresh',supNoSrv:'Support-bus reports are not enabled on the server yet',supBroken:'Broken',supSup:'Support',supSince:'Breakdown',supArr:'Arrived on site',supNotArr:'Not arrived yet',supBy:'Opened by',supPh:'Latest status (optional) — e.g. waiting for tow truck',dSup:'Open support-bus reports',dDuty:'Duty',dState:'Status',waSup:'Open support report',supOther:'Open reports in other garages',
+ s6:'8- Confirmation',ackFrom:'I, the sender, confirm the above data is correct and hand it over to the next shift',hintPdf:'After saving, a PDF is created for you to send to the receiver. Once they open it and tap anywhere, the tool opens and confirms receipt, recording their name and time.',
  send:'Save & send handover',newBtn:'New handover',logTitle:'Handover log',phSearch:'Search by name, bus number or date',exportCsv:'Export CSV',
  driveTitle:'Google Drive connection',lScript:'Google Apps Script link (Web App)',save:'Save',hintDrive:'The link is required for receipt confirmation: the handover is saved to Drive and the receiver confirms from their phone on the same record.',
  cfLoading:'Loading handover...',cfTitle:'Confirm receipt',lCfName:'Receiver name',phMyName:'Type your name',lCfNote:'Note (optional)',phCfNote:'e.g. Radio is missing a battery',
@@ -547,7 +554,7 @@ const fmt=iso=>{if(!iso)return '';try{return new Date(iso).toLocaleString(LANG==
 /* ---------- Location ---------- */
 function garageChanged(){
   const v=$('garageSel').value;$('garageOther').classList.toggle('hidden',v!=='__other');
-  $('garage').value=v==='__other'?$('garageOther').value.trim():v;update();
+  $('garage').value=v==='__other'?$('garageOther').value.trim():v;renderSupport();update();
 }
 function setGarage(v){
   v=v||'';const known=[...$('garageSel').options].some(o=>o.value===v&&v!=='__other');
@@ -646,11 +653,43 @@ function getBroken(){return [...$('broken').children].map(el=>({
   bus:el.querySelector('.bBus').value.trim(),fault:el.querySelector('.bFault').value.trim(),
   status:el.querySelector('.bStatus').value,note:el.querySelector('.bNote').value.trim()})).filter(b=>b.bus)}
 
+/* ---------- بلاغات حافلات الإسناد المفتوحة (من مسار الرحلة) ---------- */
+let SUP_ALL=null,SUP_ERR='',SUP_NOTES={};
+const supDT=v=>{const m=String(v||'').match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);return m?`${m[3]}/${m[2]} ${m[4]}:${m[5]}`:(v||'')};
+async function loadSupport(btn){
+  if(!window.NWAuth||!NWAuth.call){SUP_ALL=[];renderSupport();return}
+  if(btn){SUP_ALL=null;SUP_ERR='';renderSupport()}
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  try{const j=await NWAuth.call('supportList',{date:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`});
+    if(!j||!j.ok){SUP_ALL=[];SUP_ERR=j&&j.error==='UNKNOWN_ACTION'?t_('supNoSrv'):t_('supFail')}
+    else{SUP_ALL=(j.open||[]).filter(x=>x.status!=='closed');SUP_ERR=''}
+  }catch(e){SUP_ALL=[];SUP_ERR=t_('supFail')}
+  renderSupport();
+}
+// بلاغات الكراج المختار (الكراج اللي أرسل حافلة الإسناد) — لو ما فيه كراج مختار: الكل
+function supMine(){const g=gKey($('garage').value);return (SUP_ALL||[]).filter(x=>!g||gKey(x.garage)===g)}
+function getSupport(){return supMine().map(x=>({id:x.id,date:x.date,duty:x.duty,trip:x.trip,brokenBus:x.brokenBus,supBus:x.supBus,garage:x.garage,location:x.location,reason:x.reason,breakAt:x.breakAt,arriveAt:x.arriveAt,by:x.by,note:(SUP_NOTES[x.id]||'').trim()}))}
+function renderSupport(){
+  const box=$('supList');if(!box)return;
+  if(SUP_ALL===null){box.innerHTML=`<p class="hint">${t_('supLoading')}</p>`;$('supBadge').textContent='…';return}
+  const L=supMine(),others=(SUP_ALL||[]).length-L.length;
+  $('supBadge').textContent=L.length;$('supBadge').className='act badge'+(L.length?' bad':' ok');
+  box.innerHTML=(SUP_ERR?`<p class="hint" style="color:var(--warn)">${esc(SUP_ERR)}</p>`:'')+
+    (L.length?L.map(x=>`<div class="item" style="padding-top:14px;border-color:var(--bad)">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b><bdi>${esc(x.duty)}</bdi> · ${esc(x.date)}</b><span class="badge ${x.arriveAt?'warn':'bad'}">${x.arriveAt?t_('supArr'):t_('supNotArr')}</span></div>
+      <div style="margin-top:6px">${t_('supBroken')} <b><bdi>${esc(x.brokenBus)}</bdi></b> ← ${t_('supSup')} <b><bdi>${esc(x.supBus)}</bdi></b> · ${esc(x.reason||'')}</div>
+      <div class="hint" style="margin-top:4px">📍 ${esc(x.location||'—')} · ${t_('supSince')} <bdi>${esc(supDT(x.breakAt))}</bdi> · ${t_('supBy')} ${esc(x.by||'')}</div>
+      <input class="supNote" data-id="${esc(x.id)}" value="${esc(SUP_NOTES[x.id]||'')}" placeholder="${esc(t_('supPh'))}" style="margin-top:8px"></div>`).join('')
+      :(SUP_ERR?'':`<p class="hint" style="color:var(--ok);font-weight:700">${t_('supNone')}</p>`))+
+    (others>0?`<p class="hint">ℹ️ ${t_('supOther')}: ${others}</p>`:'');
+  box.querySelectorAll('.supNote').forEach(i=>i.addEventListener('input',()=>{SUP_NOTES[i.dataset.id]=i.value;saveDraft()}));
+}
+
 /* ---------- Collect / fill ---------- */
 const FIELDS=['date','shift','time','garage','fromName','fromId','toName','toId','notes'];
 function collect(){
   const o={};FIELDS.forEach(f=>o[f]=$(f).value.trim());
-  o.devices=getDevices();o.ready=[...ready];o.spare=[...spare];o.broken=getBroken();
+  o.devices=getDevices();o.ready=[...ready];o.spare=[...spare];o.broken=getBroken();o.support=getSupport();
   return o;
 }
 function fill(o,{keepPeople=false}={}){
@@ -661,6 +700,7 @@ function fill(o,{keepPeople=false}={}){
   ready=[...new Set(splitBuses(o.ready||[]))];renderReady();
   spare=[...new Set(splitBuses(o.spare||[]))];renderSpare();
   $('broken').innerHTML='';(o.broken||[]).forEach(addBroken);
+  (o.support||[]).forEach(x=>{if(x&&x.id&&x.note)SUP_NOTES[x.id]=x.note});renderSupport();
   update();
 }
 function update(){
@@ -783,6 +823,9 @@ function docHTML(o,{tap=false}={}){
   <div class="dsec">${t_('dBroken')} (${br.length})</div>
   <table class="tb"><tr><th style="width:14%">${t_('dBus')}</th><th>${t_('dFault')}</th><th style="width:22%">${t_('lStatus')}</th><th>${t_('lNote')}</th></tr>
     ${br.length?br.map(b=>`<tr><td>${esc(b.bus)}</td><td>${esc(b.fault)}</td><td>${esc(L_(BROKEN_EN,b.status))}</td><td>${esc(b.note)}</td></tr>`).join(''):'<tr><td colspan="4">—</td></tr>'}</table>
+  ${Array.isArray(o.support)?`<div class="dsec">${t_('dSup')} (${o.support.length})</div>
+  <table class="tb"><tr><th style="width:16%">${t_('dDuty')}</th><th style="width:20%">${t_('dBus')}</th><th>${t_('supSince')}</th><th style="width:16%">${t_('dState')}</th><th>${t_('lNote')}</th></tr>
+    ${o.support.length?o.support.map(x=>`<tr><td><bdi>${esc(x.duty)}</bdi><br><small>${esc(x.date)}</small></td><td><bdi>${esc(x.brokenBus)}</bdi> ← <bdi>${esc(x.supBus)}</bdi></td><td>${esc(x.reason||'')}<br><small>${esc(x.location||'')} · <bdi>${esc(supDT(x.breakAt))}</bdi></small></td><td>${x.arriveAt?t_('supArr'):t_('supNotArr')}</td><td>${esc(x.note||'')}</td></tr>`).join(''):'<tr><td colspan="5">—</td></tr>'}</table>`:''}
   ${o.notes?`<div class="dsec">${t_('dNotes')}</div><div class="buses" style="white-space:pre-wrap">${esc(o.notes)}</div>`:''}
   <div class="dsec">${t_('dConfirm')}</div>
   <table class="kv">
@@ -852,6 +895,7 @@ function waLink(){
   L.push(`👤 ${t_('waFrom')}: ${o.fromName||'—'}${o.fromId?' ('+o.fromId+')':''}`,'');
   L.push(`✅ ${t_('waReady')}: ${o.ready.length}   🅿️ ${t_('waSpare')}: ${(o.spare||[]).length}   🔧 ${t_('waBroken')}: ${o.broken.length}   📱 ${t_('waDev')}: ${o.devices.reduce((s,d)=>s+d.qty,0)}`);
   if(o.broken.length)o.broken.forEach(b=>L.push(`• ${b.bus} — ${b.fault||'—'} — ${L_(BROKEN_EN,b.status)}`));
+  if((o.support||[]).length){L.push('',`🛠 ${t_('waSup')}: ${o.support.length}`);o.support.forEach(x=>L.push(`• ${x.duty} — ${x.brokenBus} ← ${x.supBus}${x.note?' — '+x.note:''}`))}
   if(o.notes)L.push('',`📝 ${o.notes}`);
   L.push('',link?`${t_('waTap')}\n${link}`:`(${t_('waNoLink')} — ${!cloudUrl()?t_('waNoDrive'):t_('waOpenGh')})`);
   window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank');
@@ -981,7 +1025,7 @@ else{
   if(draft&&(draft.devices?.length||draft.ready?.length||draft.spare?.length||draft.broken?.length||draft.fromName)){editingId=draft.editingId||null;fill(draft);
     if(editingId)showFormStatus(load(KEY,[]).find(x=>x.id===editingId))}
   else{DEFAULT_DEVICES.forEach(n=>addDevice({name:devName(n),qty:1,status:'سليم',note:''}));}
-  setDefaults();applyGarageLock();update();cloudStatus();syncFromCloud();
+  setDefaults();applyGarageLock();update();cloudStatus();syncFromCloud();loadSupport();
 }
 </script>
 <script>try{if(window.NWIcon)document.querySelectorAll(".tIc").forEach(function(e){e.innerHTML=NWIcon("shift",24)})}catch(e){}</script>
