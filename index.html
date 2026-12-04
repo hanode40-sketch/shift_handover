@@ -198,6 +198,12 @@ select{background-color:var(--nw-soft,#eceef1)}
   .item .grid .full{grid-column:auto}
   .tabs{max-width:640px;margin-inline:auto}
 }
+/* بيانات المرحّلين: الاسم كامل بعرض أكبر، والرقم الوظيفي جنبه بعرض صغير */
+#formView .grid .person{grid-column:span 1}
+@media (min-width:600px){ #formView .grid:has(.person){grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)} }
+@media (max-width:599px){ #formView .grid .person{grid-column:1/-1} #formView .grid .pid{grid-column:1/-1} }
+.person select{font-weight:700;white-space:normal}
+.pid input{text-align:center;letter-spacing:.5px;direction:ltr}
 </style>
 </head>
 <body>
@@ -258,11 +264,11 @@ select{background-color:var(--nw-soft,#eceef1)}
   <div class="card">
     <div class="sec"><b data-i="s1">1- بيانات المرحّلين</b></div>
     <div class="grid">
-      <div><label data-i="lFrom">المرحّل المسلِّم</label><select id="fromSel"></select></div>
-      <div><label data-i="lEmpId">الرقم الوظيفي</label><input id="fromId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
+      <div class="person"><label data-i="lFrom">المرحّل المسلِّم</label><select id="fromSel"></select></div>
+      <div class="pid"><label data-i="lEmpId">الرقم الوظيفي</label><input id="fromId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
       <div class="full hidden" id="fromNameWrap"><input id="fromName" data-ph="phFromName" placeholder="اكتب اسم المسلِّم"></div>
-      <div><label data-i="lTo">المرحّل المستلِم</label><select id="toSel"></select></div>
-      <div><label data-i="lEmpId">الرقم الوظيفي</label><input id="toId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
+      <div class="person"><label data-i="lTo">المرحّل المستلِم</label><select id="toSel"></select></div>
+      <div class="pid"><label data-i="lEmpId">الرقم الوظيفي</label><input id="toId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
       <div class="full hidden" id="toNameWrap"><input id="toName" data-ph="phToName" placeholder="اكتب اسم المستلِم"></div>
     </div>
     <p class="hint" data-i="hintPeople">المسلِّم هو الموظف المسجّل دخول ولا يمكن تغييره. المستلِم يأكد اسمه بنفسه عند فتح الملف.</p>
@@ -519,7 +525,7 @@ const PEOPLE=[['fromSel','fromName','fromId','fromNameWrap'],['toSel','toName','
 function setupPeople(){
   PEOPLE.forEach(([s,n,i,w])=>{
     const sel=document.getElementById(s);
-    sel.innerHTML=`<option value="">${t_('pickName')}</option>`+DISPATCHERS.map(([id,nm])=>`<option value="${id}">${nm.replace(/[<&]/g,'')} — ${id}</option>`).join('')+`<option value="__other">${t_('otherName')}</option>`;
+    sel.innerHTML=`<option value="">${t_('pickName')}</option>`+DISPATCHERS.map(([id,nm])=>`<option value="${id}">${nm.replace(/[<&]/g,'')}</option>`).join('')+`<option value="__other">${t_('otherName')}</option>`;
     sel.addEventListener('change',()=>{
       const v=sel.value,other=v==='__other',d=DISPATCHERS.find(x=>x[0]===v);
       document.getElementById(n).value=d?d[1]:'';document.getElementById(i).value=d?d[0]:'';
