@@ -210,7 +210,7 @@ select{background-color:var(--nw-soft,#eceef1)}
   </div>
 
   <div class="tabs" id="tabs">
-    <button id="tabForm" class="active" onclick="startNew()" data-i="newTab">تسليم جديد</button>
+    <button id="tabForm" class="active nw-w" onclick="startNew()" data-i="newTab">تسليم جديد</button>
     <button id="tabLog" onclick="showTab('log')" data-i="logTab">سجل التسليمات</button>
   </div>
 
@@ -361,7 +361,7 @@ select{background-color:var(--nw-soft,#eceef1)}
       </div>
       <label class="ack" style="margin-top:16px"><input type="checkbox" id="cfAck">
         <span data-i="cfAck">راجعت التسليم واستلمت الوردية بما فيها</span></label>
-      <button class="btn green block" style="margin-top:18px" id="cfBtn" onclick="doConfirm()" data-i="cfBtn">✓ تأكيد الاستلام</button>
+      <button class="btn green block nw-w" style="margin-top:18px" id="cfBtn" onclick="doConfirm()" data-i="cfBtn">✓ تأكيد الاستلام</button>
     </div>
     <div class="card hidden" id="cfDone"></div>
     <div style="margin-top:22px" id="cfDoc"></div>
@@ -987,7 +987,7 @@ function renderLog(){
     <div><b>${esc(o.date)} — ${esc(shiftLbl(o.shift))}</b> ${o.garage?'· '+esc(gName(o.garage)):''}
       <div class="meta">${esc(o.fromName||'—')} ${LANG==='en'?'→':'←'} ${esc(o.receivedName||o.toName||'—')} · ${esc(o.time||'')}</div>
       <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${st}<span class="badge">${t_('bReady')} ${(o.ready||[]).length}</span><span class="badge">${t_('bSpare')} ${(o.spare||[]).length}</span><span class="badge">${t_('bBroken')} ${(o.broken||[]).length}</span></div></div>
-    <div class="row"><button class="btn light sm" onclick="pdfLog('${o.id}')">PDF</button><button class="btn light sm" onclick="openLog('${o.id}')">${t_('open')}</button><button class="btn danger sm" onclick="delLog('${o.id}')">${t_('del')}</button></div>
+    <div class="row"><button class="btn light sm" onclick="pdfLog('${o.id}')">PDF</button><button class="btn light sm nw-w" onclick="openLog('${o.id}')">${t_('open')}</button><button class="btn danger sm nw-d" onclick="delLog('${o.id}')">${t_('del')}</button></div>
   </div>`}).join(''):`<p class="hint">${t_('noLog')}</p>`);
 }
 function pdfLog(id){const o=load(KEY,[]).find(x=>x.id===id);if(o)openSheet(o)}
@@ -1046,7 +1046,7 @@ else{
     if(editingId)showFormStatus(load(KEY,[]).find(x=>x.id===editingId))}
   else{DEFAULT_DEVICES.forEach(n=>addDevice({name:devName(n),qty:1,status:'سليم',note:''}));}
   setDefaults();applyGarageLock();update();cloudStatus();syncFromCloud();loadSupport();
-  TAB_NOW='form';if(location.hash==='#log')showTab('log',true);
+  TAB_NOW='form';if(location.hash==='#log'||document.documentElement.classList.contains('nw-ro'))showTab('log',true);   // «عرض»: السجل مباشرة
   window.addEventListener('hashchange',()=>showTab(location.hash==='#log'?'log':'form',true));
 }
 </script>
