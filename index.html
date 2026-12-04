@@ -507,7 +507,7 @@ function applyLang(){
 let ready=[];let spare=[];let editingId=null;let linkScript='';let current=null;let cfRec=null;
 
 /* ---------- قائمة المرحّلين — للتعديل: أضف أو احذف سطر [الرقم الوظيفي, الاسم] ---------- */
-const DISPATCHERS=[
+let DISPATCHERS=[
   ['1030002','Mohannad Asad Orijah'],['2010008','MOHAMMED ALSHUBAYLI'],['1030067','AHMED ABDUL SAMMAD OSMAN'],
   ['1030118','Abdulrahman Baba Murad Sardar'],['1031649','Yahya wilzin aydi'],['1031451','Saif Al-Islam Ibrahim Muhammad'],
   ['1031611','Abdul Rahman Muhammad Ahmed Ali'],['1030027','Ahmed Arif Mojmal'],['1030194','Faisal Hasan Jabril'],
@@ -522,13 +522,38 @@ const DISPATCHERS=[
   ['1030496','Osama Salim Maqboul Hussein']
 ].sort((a,b)=>a[1].localeCompare(b[1],'en',{sensitivity:'base'}));
 const PEOPLE=[['fromSel','fromName','fromId','fromNameWrap'],['toSel','toName','toId','toNameWrap'],['cfSel','cfName','cfId','cfNameWrap']];
+/* قائمة الأسماء حسب الكراج: من شيت المستخدمين (موظفو التشغيل الفعّالين وكراجاتهم)
+   MATE_G = رقم الموظف ← كراجاته. لو السيرفر ما رد: تظهر القائمة كاملة مثل قبل */
+let MATE_G=null;
+function fillPeople(){
+  const g=gKey(($('garage')||{}).value||'');
+  PEOPLE.forEach(([s])=>{
+    const sel=document.getElementById(s); if(!sel) return; const cur=sel.value;
+    const L=DISPATCHERS.filter(d=>d[0]===cur||!MATE_G||(MATE_G[d[0]]&&(!g||!MATE_G[d[0]].length||MATE_G[d[0]].includes(g))));
+    sel.innerHTML=`<option value="">${t_('pickName')}</option>`+L.map(([id,nm])=>`<option value="${id}">${nm.replace(/[<&]/g,'')}</option>`).join('')+`<option value="__other">${t_('otherName')}</option>`;
+    sel.value=cur;
+  });
+}
+async function loadMates(){
+  if(!window.NWAuth||!NWAuth.call) return;
+  try{ const j=await NWAuth.call('staffMates',{}); if(!j||!j.ok||!Array.isArray(j.users)) return;
+    const M={}, low=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
+    j.users.forEach(x=>{
+      let d=DISPATCHERS.find(y=>y[0]===String(x.u))||DISPATCHERS.find(y=>low(y[1])===low(x.n));
+      if(!d){ d=[/^\d+$/.test(String(x.u))?String(x.u):'u:'+x.u, x.n]; DISPATCHERS.push(d); }   // موظف جديد مو في القائمة الثابتة
+      M[d[0]]=x.g||[];
+    });
+    DISPATCHERS.sort((a,b)=>a[1].localeCompare(b[1],'en',{sensitivity:'base'}));
+    MATE_G=M; fillPeople(); syncPeople();
+  }catch(e){}
+}
 function setupPeople(){
+  fillPeople();
   PEOPLE.forEach(([s,n,i,w])=>{
     const sel=document.getElementById(s);
-    sel.innerHTML=`<option value="">${t_('pickName')}</option>`+DISPATCHERS.map(([id,nm])=>`<option value="${id}">${nm.replace(/[<&]/g,'')}</option>`).join('')+`<option value="__other">${t_('otherName')}</option>`;
     sel.addEventListener('change',()=>{
       const v=sel.value,other=v==='__other',d=DISPATCHERS.find(x=>x[0]===v);
-      document.getElementById(n).value=d?d[1]:'';document.getElementById(i).value=d?d[0]:'';
+      document.getElementById(n).value=d?d[1]:'';document.getElementById(i).value=d&&!/^u:/.test(d[0])?d[0]:'';
       document.getElementById(w).classList.toggle('hidden',!other);document.getElementById(i).readOnly=!other;
       if(other)document.getElementById(n).focus();
       if(s!=='cfSel')update();
@@ -560,12 +585,13 @@ const fmt=iso=>{if(!iso)return '';try{return new Date(iso).toLocaleString(LANG==
 /* ---------- Location ---------- */
 function garageChanged(){
   const v=$('garageSel').value;$('garageOther').classList.toggle('hidden',v!=='__other');
-  $('garage').value=v==='__other'?$('garageOther').value.trim():v;renderSupport();update();
+  $('garage').value=v==='__other'?$('garageOther').value.trim():v;renderSupport();fillPeople();syncPeople();update();
 }
 function setGarage(v){
   v=v||'';const known=[...$('garageSel').options].some(o=>o.value===v&&v!=='__other');
   $('garageSel').value=v===''?'':known?v:'__other';$('garageOther').value=known?'':v;
   $('garageOther').classList.toggle('hidden',$('garageSel').value!=='__other');$('garage').value=v;
+  if(typeof fillPeople==='function')fillPeople();
 }
 
 /* ---------- الكراج حسب المستخدم المسجّل ---------- */
@@ -1038,7 +1064,7 @@ function showTab(t,fromHash){if(t===TAB_NOW&&fromHash)return;TAB_NOW=t;
 
 const params=new URLSearchParams(location.search);
 const confirmId=params.get('confirm');
-setupPeople();initSender();applyLang();
+setupPeople();initSender();applyLang();loadMates();
 window.addEventListener('storage',e=>{if(e.key!=='hubLang')return;LANG=e.newValue==='en'?'en':'ar';applyLang();
   if(cfRec&&!$('cfBody').classList.contains('hidden'))renderConfirm();
   if(!$('logView').classList.contains('hidden'))renderLog();cloudStatus();if(editingId)showFormStatus(load(KEY,[]).find(x=>x.id===editingId));});
