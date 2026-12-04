@@ -1022,9 +1022,13 @@ async function exportLog(){
 }
 
 /* ---------- Tabs / init ---------- */
-function showTab(t){$('formView').classList.toggle('hidden',t!=='form');$('logView').classList.toggle('hidden',t!=='log');
+let TAB_NOW='';
+function showTab(t,fromHash){if(t===TAB_NOW&&fromHash)return;TAB_NOW=t;
+  $('formView').classList.toggle('hidden',t!=='form');$('logView').classList.toggle('hidden',t!=='log');
   $('tabForm').classList.toggle('active',t==='form');$('tabLog').classList.toggle('active',t==='log');
-  if(t==='log'){renderLog();syncFromCloud()}}
+  if(t==='log'){renderLog();syncFromCloud()}
+  // «سجل التسليمات» في القائمة الجانبية = #log
+  if(!fromHash){const h=t==='log'?'#log':'';if(location.hash!==h){history.replaceState(null,'',location.pathname+location.search+h);window.dispatchEvent(new HashChangeEvent('hashchange'))}}}
 
 const params=new URLSearchParams(location.search);
 const confirmId=params.get('confirm');
@@ -1042,6 +1046,8 @@ else{
     if(editingId)showFormStatus(load(KEY,[]).find(x=>x.id===editingId))}
   else{DEFAULT_DEVICES.forEach(n=>addDevice({name:devName(n),qty:1,status:'سليم',note:''}));}
   setDefaults();applyGarageLock();update();cloudStatus();syncFromCloud();loadSupport();
+  TAB_NOW='form';if(location.hash==='#log')showTab('log',true);
+  window.addEventListener('hashchange',()=>showTab(location.hash==='#log'?'log':'form',true));
 }
 </script>
 <script>try{if(window.NWIcon)document.querySelectorAll(".tIc").forEach(function(e){e.innerHTML=NWIcon("shift",24)})}catch(e){}</script>
