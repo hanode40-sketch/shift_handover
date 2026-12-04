@@ -335,7 +335,7 @@ select{background-color:var(--nw-soft,#eceef1)}
     <div class="row" style="margin-bottom:16px"><input id="logSearch" data-ph="phSearch" placeholder="بحث بالاسم أو رقم الحافلة أو التاريخ" oninput="renderLog()"></div>
     <div id="logList"></div>
     <p class="hint" id="logHint"></p>
-    <button class="btn outline sm" style="margin-top:12px" onclick="exportLog()" data-i="exportCsv">تصدير CSV</button>
+    <button class="btn outline sm" id="xlsBtn" style="margin-top:12px" onclick="exportLog()" data-i="exportCsv">⬇️ تقرير Excel</button>
   </div>
   <div class="card hidden" id="driveCard"><!-- الربط ثابت في الكود (SCRIPT_URL_DEFAULT) — مخفي عن الموظفين -->
     <div class="sec"><b data-i="driveTitle">ربط Google Drive</b><span class="act badge" id="cloudBadge">غير مربوط</span></div>
@@ -406,7 +406,7 @@ ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم وا�
  s2:'2- الأجهزة',addDev:'+ إضافة جهاز',s3:'3- الباصات الجاهزة',lBus:'رقم الحافلة',phReady:'رقم الحافلة — أكثر من رقم افصل بمسافة أو شرطة',add:'إضافة',
  sSpare:'4- حافلات الاسبير المتواجدة',stSpare:'اسبير',hintSpare:'الحافلات الاحتياطية الموجودة في الكراج وغير مخصصة لرحلة.',dSpare:'حافلات الاسبير',waSpare:'اسبير',bSpare:'اسبير',tInOther:'موجودة في قائمة أخرى: ',s4:'5- الباصات المتعطلة',addBus:'+ إضافة باص متعطل',hintMove:'"نقل للجاهزة" يحذف الباص من المتعطلة ويضيفه للجاهزة.',s5:'7- ملاحظات',phNotes:'ملاحظات، مهام معلّقة، تعليمات للوردية القادمة...',sSup:'6- بلاغات حافلات الإسناد المفتوحة',supLoading:'جاري تحميل البلاغات...',supRefresh:'↻ تحديث',supOpenLog:'📝 فتح سجل حافلات الإسناد',hintSup:'البلاغات اللي ما انغلقت تنتقل تلقائياً للوردية القادمة كمهام مفتوحة — اكتب آخر وضع لكل بلاغ في الملاحظة.',supNone:'✅ ما فيه بلاغات حافلات إسناد مفتوحة',supFail:'تعذّر تحميل البلاغات — اضغط تحديث',supNoSrv:'بلاغات حافلات الإسناد غير مفعّلة في السيرفر بعد',supBroken:'المتعطلة',supSup:'الإسناد',supSince:'التعطل',supArr:'وصلت الموقع',supNotArr:'لم تصل بعد',supBy:'فتحه',supPh:'آخر وضع للبلاغ (اختياري) — مثلاً: بانتظار السطحة',dSup:'بلاغات حافلات الإسناد المفتوحة',dDuty:'الواجب',dState:'الوضع',waSup:'بلاغ إسناد مفتوح',supOther:'بلاغات مفتوحة في كراجات أخرى',
  s6:'8- التأكيد',ackFrom:'أقر أنا المسلِّم بصحة البيانات أعلاه وتسليمها للوردية القادمة',hintPdf:'بعد الحفظ يطلع ملف PDF ترسله للمستلِم. أول ما يفتحه ويضغط على أي مكان فيه، ينفتح البرنامج ويأكد الاستلام، وينحفظ اسمه ووقت الاستلام.',
- send:'حفظ وإرسال التسليم',newBtn:'تسليم جديد',logTitle:'سجل التسليمات',phSearch:'بحث بالاسم أو رقم الحافلة أو التاريخ',exportCsv:'تصدير CSV',
+ send:'حفظ وإرسال التسليم',newBtn:'تسليم جديد',logTitle:'سجل التسليمات',phSearch:'بحث بالاسم أو رقم الحافلة أو التاريخ',exportCsv:'⬇️ تقرير Excel',xHand:'التسليمات',xBroken:'الباصات المتعطلة',xSup:'بلاغات الإسناد',xSupN:'بلاغات إسناد مفتوحة',xName:'تقرير_تسليم_الورديات.xlsx',xFail:'تعذّر إنشاء ملف Excel — تأكد من الإنترنت',
  driveTitle:'ربط Google Drive',lScript:'رابط Google Apps Script (Web App)',save:'حفظ',hintDrive:'الربط ضروري لتأكيد الاستلام: التسليم ينحفظ على Drive، والمستلِم يأكد من جواله على نفس السجل.',
  cfLoading:'جاري تحميل التسليم...',cfTitle:'تأكيد الاستلام',lCfName:'اسم المستلِم',phMyName:'اكتب اسمك',lCfNote:'ملاحظة (اختياري)',phCfNote:'مثال: الجهاز اللاسلكي ناقص بطارية',
  cfAck:'راجعت التسليم واستلمت الوردية بما فيها',cfBtn:'✓ تأكيد الاستلام',sheetSaved:'✓ تم حفظ التسليم',sheetReceived:'✓ تسليم مستلم',preparing:'جاري تجهيز ملف PDF...',
@@ -443,7 +443,7 @@ en:{pageTitle:'Shift Handover',title:'Shift Handover',subtitle:'',newTab:'New ha
  s2:'2- Devices',addDev:'+ Add device',s3:'3- Ready buses',lBus:'Bus No.',phReady:'Bus number — separate several with a space or dash',add:'Add',
  sSpare:'4- Spare buses available',stSpare:'Spare',hintSpare:'Standby buses present in the garage and not assigned to a trip.',dSpare:'Spare buses',waSpare:'Spare',bSpare:'Spare',tInOther:'Already in another list: ',s4:'5- Out of service buses',addBus:'+ Add out-of-service bus',hintMove:'"Move to ready" removes the bus from out of service and adds it to ready buses.',s5:'7- Notes',phNotes:'Notes, pending tasks, instructions for the next shift...',sSup:'6- Open support-bus reports',supLoading:'Loading reports...',supRefresh:'↻ Refresh',supOpenLog:'📝 Open support bus log',hintSup:'Reports that are not closed carry over to the next shift as open tasks — write the latest status of each report in its note.',supNone:'✅ No open support-bus reports',supFail:'Could not load reports — press Refresh',supNoSrv:'Support-bus reports are not enabled on the server yet',supBroken:'Broken',supSup:'Support',supSince:'Breakdown',supArr:'Arrived on site',supNotArr:'Not arrived yet',supBy:'Opened by',supPh:'Latest status (optional) — e.g. waiting for tow truck',dSup:'Open support-bus reports',dDuty:'Duty',dState:'Status',waSup:'Open support report',supOther:'Open reports in other garages',
  s6:'8- Confirmation',ackFrom:'I, the sender, confirm the above data is correct and hand it over to the next shift',hintPdf:'After saving, a PDF is created for you to send to the receiver. Once they open it and tap anywhere, the tool opens and confirms receipt, recording their name and time.',
- send:'Save & send handover',newBtn:'New handover',logTitle:'Handover log',phSearch:'Search by name, bus number or date',exportCsv:'Export CSV',
+ send:'Save & send handover',newBtn:'New handover',logTitle:'Handover log',phSearch:'Search by name, bus number or date',exportCsv:'⬇️ Excel report',xHand:'Handovers',xBroken:'Out of service',xSup:'Support reports',xSupN:'Open support reports',xName:'shift_handover_report.xlsx',xFail:'Could not create the Excel file',
  driveTitle:'Google Drive connection',lScript:'Google Apps Script link (Web App)',save:'Save',hintDrive:'The link is required for receipt confirmation: the handover is saved to Drive and the receiver confirms from their phone on the same record.',
  cfLoading:'Loading handover...',cfTitle:'Confirm receipt',lCfName:'Receiver name',phMyName:'Type your name',lCfNote:'Note (optional)',phCfNote:'e.g. Radio is missing a battery',
  cfAck:'I reviewed this handover and received the shift with its contents',cfBtn:'✓ Confirm receipt',sheetSaved:'✓ Handover saved',sheetReceived:'✓ Handover received',preparing:'Preparing PDF...',
@@ -996,13 +996,29 @@ function openLog(id){const o=load(KEY,[]).find(x=>x.id===id);if(!o)return;editin
 async function delLog(id){if(!confirm(t_('cDel')))return;
   if(cloudUrl()){try{await cloudPost({action:'delete',id})}catch(e){toast(t_('tDelFail'));return}}
   store(KEY,load(KEY,[]).filter(x=>x.id!==id));if(editingId===id){editingId=null;showFormStatus(null)}renderLog();toast(t_('tDeleted'))}
-function exportLog(){
-  const log=load(KEY,[]);if(!log.length){toast(t_('tEmptyLog'));return}
-  const rows=[t_('csvHead')];
-  log.forEach(o=>rows.push([o.date,shName(o.shift),o.time,gName(o.garage),o.fromName,o.fromId,fmt(o.sentAt),o.status==='received'?t_('csvReceived'):t_('csvWaiting'),o.receivedName,o.receivedId,fmt(o.receivedAt),o.receivedNote,
-    (o.ready||[]).length,(o.ready||[]).join(' '),(o.spare||[]).length,(o.spare||[]).join(' '),(o.broken||[]).length,(o.broken||[]).map(b=>`${b.bus}:${b.fault}(${L_(BROKEN_EN,b.status)})`).join(' | '),(o.devices||[]).map(d=>`${devName(d.name)}×${d.qty}(${L_(STATUS_EN,d.status)})`).join(' | '),o.notes]));
-  const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=t_('csvName');a.click();
+function loadExcelJS(){return window.ExcelJS?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('ExcelJS'));document.head.appendChild(sc)})}
+/* تقرير Excel للسجل (حسب البحث): التسليمات + الباصات المتعطلة + بلاغات الإسناد */
+async function exportLog(){
+  const q=($('logSearch').value||'').trim();
+  const log=load(KEY,[]).filter(o=>garageAllowed(o.garage)).filter(o=>!q||[o.date,o.shift,o.fromName,o.toName,o.receivedName,o.garage,...(o.ready||[]),...(o.spare||[]),...(o.broken||[]).map(b=>b.bus)].join(' ').includes(q));
+  if(!log.length){toast(t_('tEmptyLog'));return}
+  const btn=$('xlsBtn');if(btn){btn.disabled=true}
+  try{await loadExcelJS();const wb=new ExcelJS.Workbook(),rtl=LANG!=='en';
+    const head=(ws,cols)=>{ws.views=[{rightToLeft:rtl,state:'frozen',ySplit:1}];ws.columns=cols.map((h,i)=>({header:h,key:'c'+i,width:Math.max(11,Math.min(40,String(h).length+6))}));
+      ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3F7A'}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true}})};
+    const add=(ws,arr)=>ws.addRow(Object.fromEntries(arr.map((v,i)=>['c'+i,v??''])));
+    const w1=wb.addWorksheet(t_('xHand'));head(w1,[...t_('csvHead'),t_('xSupN')]);
+    log.forEach(o=>{const r=add(w1,[o.date,shName(o.shift),o.time,gName(o.garage),o.fromName,o.fromId,fmt(o.sentAt),o.status==='received'?t_('csvReceived'):t_('csvWaiting'),o.receivedName,o.receivedId,fmt(o.receivedAt),o.receivedNote,
+      (o.ready||[]).length,(o.ready||[]).join(' '),(o.spare||[]).length,(o.spare||[]).join(' '),(o.broken||[]).length,(o.broken||[]).map(b=>b.bus).join(' '),(o.devices||[]).map(d=>`${devName(d.name)}×${d.qty}(${L_(STATUS_EN,d.status)})`).join(' | '),o.notes,(o.support||[]).length]);
+      r.getCell('c7').fill={type:'pattern',pattern:'solid',fgColor:{argb:o.status==='received'?'FFDCFCE7':'FFFEF3C7'}}});
+    const w2=wb.addWorksheet(t_('xBroken'));head(w2,[t_('lDate'),t_('lShift'),t_('lLoc'),t_('dBus'),t_('dFault'),t_('lStatus'),t_('lNote'),t_('dFrom')]);
+    log.forEach(o=>(o.broken||[]).forEach(b=>add(w2,[o.date,shName(o.shift),gName(o.garage),b.bus,b.fault,L_(BROKEN_EN,b.status),b.note,o.fromName])));
+    const w3=wb.addWorksheet(t_('xSup'));head(w3,[t_('lDate'),t_('lShift'),t_('lLoc'),t_('dDuty'),t_('supBroken'),t_('supSup'),t_('supSince'),t_('dState'),t_('lNote'),t_('dFrom')]);
+    log.forEach(o=>(o.support||[]).forEach(x=>add(w3,[o.date,shName(o.shift),gName(o.garage),x.duty,x.brokenBus,x.supBus,[x.reason,x.location,supDT(x.breakAt)].filter(Boolean).join(' · '),x.arriveAt?t_('supArr'):t_('supNotArr'),x.note,o.fromName])));
+    const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=t_('xName');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){toast(t_('xFail'))}
+  if(btn)btn.disabled=false;
 }
 
 /* ---------- Tabs / init ---------- */
