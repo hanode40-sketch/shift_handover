@@ -204,6 +204,27 @@ select{background-color:var(--nw-soft,#eceef1)}
 @media (max-width:599px){ #formView .grid .person{grid-column:1/-1} #formView .grid .pid{grid-column:1/-1} }
 .person select{font-weight:700;white-space:normal}
 .pid input{text-align:center;letter-spacing:.5px;direction:ltr}
+/* ===== خطوة بخطوة (Wizard) ===== */
+#wzHead{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#wzHead .wt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#wzHead .wt b{font-size:15px;color:var(--ink)}
+#wzHead .wt small{color:var(--muted);font-weight:600}
+#wzHead .wmode{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+#wzDots{display:flex;gap:6px;margin-top:10px}
+#wzDots button{flex:1;min-width:0;border:0;border-radius:999px;padding:6px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:#e5e7eb;color:#64748b;white-space:nowrap}
+#wzDots button.done{background:#dcfce7;color:#166534}
+#wzDots button.on{background:var(--navy);color:#fff}
+#wzDots button .l{display:none}
+.wzbar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0;margin-top:18px;background:rgba(244,244,245,.96);backdrop-filter:blur(6px);z-index:5}
+.wzbar .btn{flex:1}.wzbar .btn.next{flex:2}
+#wzReview .doc{margin:0;box-shadow:none}
+#wzReview{margin-top:18px}
+#formView.wz .wz-off{display:none!important}
+#formView:not(.wz) #wzReview,#formView:not(.wz) .wzbar{display:none!important}
+html[data-theme="dark"] #wzDots button{background:#1e293b;color:#94a3b8}
+html[data-theme="dark"] #wzDots button.done{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] #wzDots button.on{background:#2c5cc5;color:#fff}
+html[data-theme="dark"] .wzbar{background:rgba(11,18,32,.88)}
 </style>
 </head>
 <body>
@@ -1083,5 +1104,76 @@ else{
 }
 </script>
 <script>try{if(window.NWIcon)document.querySelectorAll(".tIc").forEach(function(e){e.innerHTML=NWIcon("shift",24)})}catch(e){}</script>
+<script>
+/* ===== خطوة بخطوة: نفس الصفحة مقسّمة لخطوات — «عرض كامل» يرجّع الصفحة الطويلة ===== */
+(function(){
+  const fv=document.getElementById('formView'); if(!fv) return;
+  const cards=[...fv.querySelectorAll(':scope > .card')];   // 0 الأساسية · 1 المرحّلين · 2 الأجهزة · 3 الجاهزة · 4 الاسبير · 5 المتعطلة · 6 الإسناد · 7 الملاحظات · 8 التأكيد
+  if(cards.length<9) return;
+  const summary=fv.querySelector('.summary'), actions=fv.querySelector('.actions'), warn=document.getElementById('linkWarn');
+  const review=document.createElement('div'); review.id='wzReview'; cards[8].before(review);
+  const EN=()=>LANG==='en';
+  const STEPS=[
+    {ar:'البيانات الأساسية',en:'Basics',els:[warn,cards[0]]},
+    {ar:'المرحّلين',en:'Dispatchers',els:[cards[1]]},
+    {ar:'الأجهزة',en:'Devices',els:[cards[2]]},
+    {ar:'الباصات الجاهزة والاسبير',en:'Ready & spare buses',els:[cards[3],cards[4]]},
+    {ar:'الباصات المتعطلة',en:'Broken buses',els:[cards[5]]},
+    {ar:'بلاغات الإسناد',en:'Support reports',els:[cards[6]]},
+    {ar:'الملاحظات',en:'Notes',els:[cards[7]]},
+    {ar:'المراجعة والإرسال',en:'Review & send',els:[summary,review,cards[8],actions]}
+  ];
+  const ALL=STEPS.flatMap(s=>s.els).filter(Boolean);
+  const head=document.createElement('div'); head.id='wzHead';
+  (warn||cards[0]).before(head);
+  const bar=document.createElement('div'); bar.className='wzbar';
+  bar.innerHTML='<button class="btn light prev" type="button"></button><button class="btn primary next" type="button"></button>';
+  actions.after(bar);
+  let cur=0, seen=0, full=false;
+  try{ full=localStorage.getItem('sh_wiz_full')==='1'; }catch(e){}
+  function check(i){                      // اللي لازم قبل ما يتعدّى الخطوة
+    const o=collect(), m=[];
+    if(i===0){ if(!o.date)m.push(t_('mDate')); if(!o.garage)m.push(t_('mLoc')); }
+    if(i===1){ if(!o.fromName)m.push(t_('mFrom')); }
+    if(m.length){ toast(t_('tMissing')+m.join(EN()?', ':'، ')); return false; }
+    return true;
+  }
+  function render(){
+    fv.classList.toggle('wz',!full);
+    const st=STEPS[cur];
+    head.innerHTML=`<div class="wt">${full?`<b>${EN()?'Full form':'النموذج كامل'}</b>`:`<b>${EN()?st.en:st.ar}</b><small>${EN()?'Step':'خطوة'} ${cur+1} ${EN()?'of':'من'} ${STEPS.length}</small>`}
+      <button class="wmode" type="button">${full?(EN()?'🧭 Step by step':'🧭 خطوة بخطوة'):(EN()?'📄 Full view':'📄 عرض كامل')}</button></div>`+
+      (full?'':`<div id="wzDots">${STEPS.map((x,i)=>`<button type="button" data-s="${i}" class="${i===cur?'on':i<=seen?'done':''}" title="${EN()?x.en:x.ar}"><span class="n">${i<cur||(i<=seen&&i!==cur)?'✓':i+1}</span><span class="l">${EN()?x.en:x.ar}</span></button>`).join('')}</div>`);
+    ALL.forEach(e=>e.classList.toggle('wz-off',!full&&!st.els.includes(e)));
+    if(!full&&cur===STEPS.length-1){ try{ review.innerHTML='<div class="card" style="padding:0;overflow:hidden">'+docHTML(collect())+'</div>'; }catch(e){ review.innerHTML=''; } }
+    bar.querySelector('.prev').textContent=EN()?'→ Back':'→ السابق';
+    bar.querySelector('.prev').style.visibility=cur===0?'hidden':'visible';
+    const nx=bar.querySelector('.next');
+    nx.style.display=cur===STEPS.length-1?'none':'';
+    nx.textContent=cur===STEPS.length-2?(EN()?'Review ←':'مراجعة ←'):(EN()?'Next ←':'التالي ←');
+    if(cur===STEPS.length-1) bar.classList.add('wz-off'); else bar.classList.remove('wz-off');
+    if(full) bar.classList.add('wz-off');
+  }
+  function go(i,force){
+    i=Math.max(0,Math.min(STEPS.length-1,i));
+    if(!force&&i>cur){ for(let k=cur;k<i;k++){ if(!check(k)){ i=k; break; } } }
+    cur=i; seen=Math.max(seen,i); render();
+    head.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  head.addEventListener('click',e=>{
+    if(e.target.closest('.wmode')){ full=!full; try{localStorage.setItem('sh_wiz_full',full?'1':'0')}catch(x){} render(); return; }
+    const b=e.target.closest('[data-s]'); if(b) go(+b.dataset.s);
+  });
+  bar.querySelector('.prev').onclick=()=>go(cur-1,true);
+  bar.querySelector('.next').onclick=()=>go(cur+1);
+  // تسليم جديد → أول خطوة · فتح تسليم من السجل → المراجعة
+  const _nh=window.newHandover; window.newHandover=function(){ const r=_nh.apply(this,arguments); if(!editingId){ seen=0; go(0,true); } return r; };
+  const _ol=window.openLog; window.openLog=function(){ const r=_ol.apply(this,arguments); seen=STEPS.length-1; go(STEPS.length-1,true); return r; };
+  const _lf=window.loadFromLast; if(_lf) window.loadFromLast=async function(){ const r=await _lf.apply(this,arguments); render(); return r; };
+  const _al=window.applyLang; if(_al) window.applyLang=function(){ const r=_al.apply(this,arguments); render(); return r; };
+  if(editingId){ seen=STEPS.length-1; }
+  render();
+})();
+</script>
 </body>
 </html>
