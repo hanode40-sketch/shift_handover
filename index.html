@@ -255,9 +255,9 @@ html[data-theme="dark"] .wzbar{background:rgba(11,18,32,.88)}
       <div><label data-i="lTime">الوقت</label><input type="time" id="time"></div>
       <div><label data-i="lShift">الوردية</label>
         <select id="shift">
-          <option value="الأولى">الأولى (00:00 – 08:00)</option>
-          <option value="الثانية">الثانية (08:00 – 16:00)</option>
-          <option value="الثالثة">الثالثة (16:00 – 00:00)</option>
+          <option value="A (00:00–08:00)">A (00:00–08:00)</option>
+          <option value="B (08:00–16:00)">B (08:00–16:00)</option>
+          <option value="C (16:00–00:00)">C (16:00–00:00)</option>
         </select></div>
       <div><label data-i="lLoc">الموقع</label>
         <select id="garageSel" onchange="garageChanged()">
@@ -501,16 +501,29 @@ en:{pageTitle:'Shift Handover',title:'Shift Handover',subtitle:'',newTab:'New ha
  csvReceived:'Received',csvWaiting:'Awaiting receipt',csvName:'shift_handover_log.csv'}};
 const t_=k=>I18N[LANG][k]??I18N.ar[k]??k;
 const fmtT=(k,o)=>Object.keys(o).reduce((s,x)=>s.split('{'+x+'}').join(o[x]),t_(k));
-const SHIFT_EN={'الأولى':'First','الثانية':'Second','الثالثة':'Third'};
-const SHIFT_HRS={'الأولى':'00:00 – 08:00','الثانية':'08:00 – 16:00','الثالثة':'16:00 – 00:00'};
+/* الورديات: نفس ورديات النظام (صفحة «إثبات الدوام» — يضيفها المدير) — القيمة المحفوظة «A (00:00–08:00)» */
+const SH_LEG={'الأولى':'A (00:00–08:00)','الثانية':'B (08:00–16:00)','الثالثة':'C (16:00–00:00)'};   // تسليمات قديمة
+let SHIFTS=load('sh_shifts1',null)||[{id:'s1',name:'A',start:'00:00',end:'08:00',g:[],on:1},{id:'s2',name:'B',start:'08:00',end:'16:00',g:[],on:1},{id:'s3',name:'C',start:'16:00',end:'00:00',g:[],on:1}];
+const shVal=x=>x.name+' ('+x.start+'–'+x.end+')';
+const shHm=x=>{const p=String(x).split(':');return (+p[0]||0)*60+(+p[1]||0)};
+function shiftsForG(){ const g=gKey($('garage')?$('garage').value:''); return SHIFTS.filter(x=>x.on&&(!x.g||!x.g.length||!g||x.g.map(gKey).includes(g))); }
+function shiftNow(){ const d=new Date(), m=d.getHours()*60+d.getMinutes(); let best=null;
+  shiftsForG().forEach(x=>{ const a=shHm(x.start), b=shHm(x.end), dur=((b-a+1440)%1440)||1440, into=(m-a+1440)%1440; if(into<dur&&(!best||into<best.into)) best={into,v:shVal(x)}; });
+  return best?best.v:(shiftsForG()[0]?shVal(shiftsForG()[0]):''); }
+function fillShifts(keep){ const sel=$('shift'); if(!sel) return; const cur=keep!=null?keep:sel.value, L=shiftsForG();
+  sel.innerHTML=L.map(x=>`<option value="${esc(shVal(x))}">${esc(shVal(x))}</option>`).join('');
+  if(cur&&![...sel.options].some(o=>o.value===cur)) sel.add(new Option(shName(cur),cur));
+  sel.value=cur||shiftNow(); }
+async function loadShifts(){ if(!window.NWAuth||!NWAuth.call) return;
+  try{ const j=await NWAuth.call('attShifts',{}); if(j&&j.ok&&Array.isArray(j.shifts)&&j.shifts.length){ SHIFTS=j.shifts; store('sh_shifts1',SHIFTS); fillShifts(editingId?null:(hasData&&hasData()?null:shiftNow())); } }catch(e){} }
 const STATUS_EN={'سليم':'OK','معطل':'Faulty','ناقص':'Incomplete','مفقود':'Lost'};
 const BROKEN_EN={'في الكراج':'In garage','أُرسل للصيانة':'Sent to maintenance','بانتظار قطع غيار':'Awaiting spare parts','في الورشة الخارجية':'At external workshop'};
 const DEV_EN={'جهاز لاسلكي':'Radio','تابلت':'Tablet','بطاقة الديزل':'Diesel card','الكمبيوتر':'Computer','الطابعة':'Printer'};
 const DEV_AR=Object.fromEntries(Object.entries(DEV_EN).map(([a,e])=>[e,a]));
 const GARAGE_EN={'الشميسي':'Al-Shumaisi','الرياض':'Riyadh','المدينة':'Madinah','تبوك':'Tabuk','حائل':'Hail','خميس مشيط':'Khamis Mushait','جازان':'Jazan','البشائر':'Al-Bashayer','بريدة':'Buraydah'};
 const L_=(map,v)=>LANG==='en'?(map[String(v??'').trim()]||v):v;
-const shName=v=>L_(SHIFT_EN,v);
-const shiftLbl=v=>LANG==='en'?(SHIFT_EN[v]||v)+' shift':'وردية '+v;
+const shName=v=>SH_LEG[v]||v||'';
+const shiftLbl=v=>(LANG==='en'?'Shift ':'وردية ')+shName(v);
 const devName=v=>LANG==='en'?(DEV_EN[v]||v):(DEV_AR[v]||v);
 function gName(g){if(LANG!=='en'||!g)return g;const x=String(g).trim(),k=x.replace(/^كراج\s*/,''),e=GARAGE_EN[k];return e?(k!==x?e+' Garage':e):x}
 function applyLang(){
@@ -518,7 +531,6 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t_(e.dataset.i));
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t_(e.dataset.ph));
   ['shift','garageSel'].forEach(id=>[...$(id).options].forEach(o=>{if(!o.hasAttribute('value'))o.setAttribute('value',o.value)}));
-  [...$('shift').options].forEach(o=>{if(SHIFT_HRS[o.value])o.textContent=(LANG==='en'?SHIFT_EN[o.value]:o.value)+' ('+SHIFT_HRS[o.value]+')'});
   [...$('garageSel').options].forEach(o=>{o.textContent=!o.value?t_('pickLoc'):o.value==='__other'?t_('otherLoc'):gName(o.value)});
   document.querySelectorAll('select.dStatus option').forEach(o=>o.textContent=L_(STATUS_EN,o.value));
   document.querySelectorAll('select.bStatus option').forEach(o=>o.textContent=L_(BROKEN_EN,o.value));
@@ -606,7 +618,7 @@ const fmt=iso=>{if(!iso)return '';try{return new Date(iso).toLocaleString(LANG==
 /* ---------- Location ---------- */
 function garageChanged(){
   const v=$('garageSel').value;$('garageOther').classList.toggle('hidden',v!=='__other');
-  $('garage').value=v==='__other'?$('garageOther').value.trim():v;renderSupport();fillPeople();syncPeople();update();
+  $('garage').value=v==='__other'?$('garageOther').value.trim():v;fillShifts();renderSupport();fillPeople();syncPeople();update();
 }
 function setGarage(v){
   v=v||'';const known=[...$('garageSel').options].some(o=>o.value===v&&v!=='__other');
@@ -747,7 +759,7 @@ function collect(){
 }
 function fill(o,{keepPeople=false}={}){
   if(!keepPeople){
-    if(o.shift&&![...$('shift').options].some(x=>x.value===o.shift))$('shift').add(new Option(o.shift,o.shift));
+    if(o.shift&&![...$('shift').options].some(x=>x.value===o.shift))$('shift').add(new Option(shName(o.shift),o.shift));
     FIELDS.forEach(f=>{if(o[f]!==undefined)$(f).value=o[f]});setGarage(o.garage)}
   $('devices').innerHTML='';(o.devices||[]).forEach(addDevice);
   ready=[...new Set(splitBuses(o.ready||[]))];renderReady();
@@ -1025,7 +1037,7 @@ function setDefaults(force){
   const now=new Date();const pad=n=>String(n).padStart(2,'0');
   if(force||!$('date').value)$('date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
   if(force||!$('time').value)$('time').value=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const h=now.getHours();if(force||!editingId)$('shift').value=h<8?'الأولى':h<16?'الثانية':'الثالثة';
+  if(force||!editingId) fillShifts(shiftNow());
 }
 
 /* ---------- Log ---------- */
@@ -1085,7 +1097,7 @@ function showTab(t,fromHash){if(t===TAB_NOW&&fromHash)return;TAB_NOW=t;
 
 const params=new URLSearchParams(location.search);
 const confirmId=params.get('confirm');
-setupPeople();initSender();applyLang();loadMates();
+setupPeople();initSender();applyLang();loadMates();loadShifts();
 window.addEventListener('storage',e=>{if(e.key!=='hubLang')return;LANG=e.newValue==='en'?'en':'ar';applyLang();
   if(cfRec&&!$('cfBody').classList.contains('hidden'))renderConfirm();
   if(!$('logView').classList.contains('hidden'))renderLog();cloudStatus();if(editingId)showFormStatus(load(KEY,[]).find(x=>x.id===editingId));});
