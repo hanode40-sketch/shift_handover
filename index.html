@@ -288,10 +288,14 @@ html[data-theme="dark"] .wzbar{background:rgba(11,18,32,.88)}
       <div class="person"><label data-i="lFrom">المرحّل المسلِّم</label><select id="fromSel"></select></div>
       <div class="pid"><label data-i="lEmpId">الرقم الوظيفي</label><input id="fromId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
       <div class="full hidden" id="fromNameWrap"><input id="fromName" data-ph="phFromName" placeholder="اكتب اسم المسلِّم"></div>
+      <div class="full"><label data-i="lFromMate">👥 الزميل المسلِّم معك (إن وجد)</label><select id="fromMateSel" class="mateSel"></select></div>
       <div class="person"><label data-i="lTo">المرحّل المستلِم</label><select id="toSel"></select></div>
       <div class="pid"><label data-i="lEmpId">الرقم الوظيفي</label><input id="toId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
       <div class="full hidden" id="toNameWrap"><input id="toName" data-ph="phToName" placeholder="اكتب اسم المستلِم"></div>
+      <div class="full"><label data-i="lToMate">👥 الزميل المستلِم معه (إن وجد)</label><select id="toMateSel" class="mateSel"></select></div>
+      <div class="full hidden" id="dupWarn"></div>
     </div>
+    <p class="hint" data-i="hintMates">لو في الوردية موظفين اثنين، اختر زميلك — التسليم واحد للكراج وينحسب لكم الاثنين. لو زميلك في راحة أو إجازة اتركها فاضية. (تنعبّى تلقائياً من إثبات الدوام)</p>
     <p class="hint" data-i="hintPeople">المسلِّم هو الموظف المسجّل دخول ولا يمكن تغييره. المستلِم يأكد اسمه بنفسه عند فتح الملف.</p>
   </div>
 
@@ -384,6 +388,7 @@ html[data-theme="dark"] .wzbar{background:rgba(11,18,32,.88)}
         <div><label data-i="lCfName">اسم المستلِم</label><select id="cfSel"></select></div>
         <div><label data-i="lEmpId">الرقم الوظيفي</label><input id="cfId" inputmode="numeric" readonly data-ph="phAuto" placeholder="يُعبّى تلقائياً"></div>
         <div class="full hidden" id="cfNameWrap"><input id="cfName" data-ph="phMyName" placeholder="اكتب اسمك"></div>
+        <div class="full"><label data-i="lCfMate">👥 زميلك المستلم معك (إن وجد)</label><select id="cfMateSel" class="mateSel"></select></div>
         <div class="full"><label data-i="lCfNote">ملاحظة (اختياري)</label><input id="cfNote" data-ph="phCfNote" placeholder="مثال: الجهاز اللاسلكي ناقص بطارية"></div>
       </div>
       <label class="ack" style="margin-top:16px"><input type="checkbox" id="cfAck">
@@ -438,6 +443,7 @@ ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم وا�
  cfLoading:'جاري تحميل التسليم...',cfTitle:'تأكيد الاستلام',lCfName:'اسم المستلِم',phMyName:'اكتب اسمك',lCfNote:'ملاحظة (اختياري)',phCfNote:'مثال: الجهاز اللاسلكي ناقص بطارية',
  cfAck:'راجعت التسليم واستلمت الوردية بما فيها',cfBtn:'✓ تأكيد الاستلام',sheetSaved:'✓ تم حفظ التسليم',sheetReceived:'✓ تسليم مستلم',preparing:'جاري تجهيز ملف PDF...',
  sharePdf:'مشاركة ملف PDF',downPdf:'تحميل PDF',waConfirm:'إرسال رابط التأكيد واتساب',close:'إغلاق',
+ lFromMate:'👥 الزميل المسلِّم معك (إن وجد)',lToMate:'👥 الزميل المستلِم معه (إن وجد)',lCfMate:'👥 زميلك المستلم معك (إن وجد)',noMate:'— بدون (لحالي) —',hintMates:'لو في الوردية موظفين اثنين، اختر زميلك — التسليم واحد للكراج وينحسب لكم الاثنين. لو زميلك في راحة أو إجازة اتركها فاضية. (تنعبّى تلقائياً من إثبات الدوام)',dupMsg:'زميلك {n} سلّم وردية {s} لـ {g} الساعة {t}',dupOpen:'فتح تسليمه وإضافة ملاحظاتك',dupRecv:'وانستلم',dupAsk:'تبي تفتح تسليمه وتضيف ملاحظاتك بدل ما تسوي تسليم ثاني؟ (موافق = فتح تسليمه · إلغاء = رجوع)',
  pickName:'اختر الاسم',otherName:'أخرى — إدخال يدوي',del:'حذف',lDev:'الجهاز',phDev:'اسم الجهاز',lQty:'العدد',lStatus:'الحالة',lNote:'ملاحظة',phOptNote:'ملاحظة (اختياري)',
  lFault:'نوع العطل',phFault:'مثال: تكييف، فرامل، إطار',phBusNote:'ملاحظة / موعد الجاهزية',toReady:'✓ نقل للجاهزة',
  tRegBroken:'مسجّل كمتعطل: ',tMoved:'الحافلة {n} نُقلت للجاهزة',tRemoved:'أُزيلت {n} من الجاهزة',
@@ -475,6 +481,7 @@ en:{pageTitle:'Shift Handover',title:'Shift Handover',subtitle:'',newTab:'New ha
  cfLoading:'Loading handover...',cfTitle:'Confirm receipt',lCfName:'Receiver name',phMyName:'Type your name',lCfNote:'Note (optional)',phCfNote:'e.g. Radio is missing a battery',
  cfAck:'I reviewed this handover and received the shift with its contents',cfBtn:'✓ Confirm receipt',sheetSaved:'✓ Handover saved',sheetReceived:'✓ Handover received',preparing:'Preparing PDF...',
  sharePdf:'Share PDF',downPdf:'Download PDF',waConfirm:'Send confirmation link via WhatsApp',close:'Close',
+ lFromMate:'👥 Co-dispatcher handing over (if any)',lToMate:'👥 Co-dispatcher receiving (if any)',lCfMate:'👥 Your co-dispatcher receiving with you (if any)',noMate:'— None (alone) —',hintMates:'If the shift has two dispatchers, choose your colleague — one handover per depot, credited to both. If your colleague is off, leave it empty. (Filled automatically from attendance proof)',dupMsg:'Your colleague {n} already handed over shift {s} for {g} at {t}',dupOpen:'Open it and add your notes',dupRecv:'and it was received',dupAsk:'Open their handover and add your notes instead of a second one? (OK = open · Cancel = back)',
  pickName:'Select name',otherName:'Other — enter manually',del:'Delete',lDev:'Device',phDev:'Device name',lQty:'Qty',lStatus:'Status',lNote:'Note',phOptNote:'Note (optional)',
  lFault:'Fault',phFault:'e.g. A/C, brakes, tyre',phBusNote:'Note / expected ready time',toReady:'✓ Move to ready',
  tRegBroken:'Registered as out of service: ',tMoved:'Bus {n} moved to ready',tRemoved:'{n} removed from ready',
@@ -566,6 +573,21 @@ function fillPeople(){
     sel.innerHTML=`<option value="">${t_('pickName')}</option>`+L.map(([id,nm])=>`<option value="${id}">${nm.replace(/[<&]/g,'')}</option>`).join('')+`<option value="__other">${t_('otherName')}</option>`;
     sel.value=cur;
   });
+  document.querySelectorAll('select.mateSel').forEach(sel=>{ const cur=sel.value;
+    const L=DISPATCHERS.filter(d=>d[0]===cur||!MATE_G||(MATE_G[d[0]]&&(!g||!MATE_G[d[0]].length||MATE_G[d[0]].includes(g))));
+    sel.innerHTML=`<option value="">${t_('noMate')}</option>`+L.map(([id,nm])=>`<option value="${id}">${nm.replace(/[<&]/g,'')}</option>`).join('');
+    sel.value=cur; if(sel.value!==cur&&cur) sel.add(new Option(mateName(cur)||cur,cur)), sel.value=cur; });
+}
+const mateName=id=>{ const d=DISPATCHERS.find(x=>x[0]===id); return d?d[1]:''; };
+function mateId(name){ const d=DISPATCHERS.find(x=>x[1].toLowerCase()===String(name||'').toLowerCase()); return d?d[0]:''; }
+/* الزملاء المداومين الحين في نفس الكراج (من إثبات الدوام) — نعبّي خانة «الزميل» تلقائياً */
+let ATT_MATES=[];
+async function loadAttMates(){
+  if(!window.NWAuth||!NWAuth.call) return;
+  try{ const j=await NWAuth.call('attMates',{garage:$('garage').value}); if(!j||!j.ok) return; ATT_MATES=j.list||[];
+    const me=(SENDER&&SENDER.name||'').toLowerCase(), pick=sel=>{ if(!sel||sel.value) return; const m=ATT_MATES.find(x=>x.n.toLowerCase()!==me&&mateId(x.n)); if(m) sel.value=mateId(m.n); };
+    if(!editingId) pick($('fromMateSel'));
+  }catch(e){}
 }
 async function loadMates(){
   if(!window.NWAuth||!NWAuth.call) return;
@@ -618,7 +640,7 @@ const fmt=iso=>{if(!iso)return '';try{return new Date(iso).toLocaleString(LANG==
 /* ---------- Location ---------- */
 function garageChanged(){
   const v=$('garageSel').value;$('garageOther').classList.toggle('hidden',v!=='__other');
-  $('garage').value=v==='__other'?$('garageOther').value.trim():v;fillShifts();renderSupport();fillPeople();syncPeople();update();
+  $('garage').value=v==='__other'?$('garageOther').value.trim():v;fillShifts();renderSupport();fillPeople();syncPeople();update();checkDup();loadAttMates();
 }
 function setGarage(v){
   v=v||'';const known=[...$('garageSel').options].some(o=>o.value===v&&v!=='__other');
@@ -755,12 +777,16 @@ const FIELDS=['date','shift','time','garage','fromName','fromId','toName','toId'
 function collect(){
   const o={};FIELDS.forEach(f=>o[f]=$(f).value.trim());
   o.devices=getDevices();o.ready=[...ready];o.spare=[...spare];o.broken=getBroken();o.support=getSupport();
+  const fm=$('fromMateSel').value, tm=$('toMateSel').value;
+  o.fromMateName=fm?mateName(fm):''; o.fromMateId=fm&&!/^u:/.test(fm)?fm:''; o.toMateName=tm?mateName(tm):''; o.toMateId=tm&&!/^u:/.test(tm)?tm:'';
   return o;
 }
 function fill(o,{keepPeople=false}={}){
   if(!keepPeople){
     if(o.shift&&![...$('shift').options].some(x=>x.value===o.shift))$('shift').add(new Option(shName(o.shift),o.shift));
-    FIELDS.forEach(f=>{if(o[f]!==undefined)$(f).value=o[f]});setGarage(o.garage)}
+    FIELDS.forEach(f=>{if(o[f]!==undefined)$(f).value=o[f]});setGarage(o.garage);
+    [['fromMateSel',o.fromMateName,o.fromMateId],['toMateSel',o.toMateName,o.toMateId]].forEach(([id,n,i])=>{ const sel=$(id), v=i||mateId(n)||'';
+      if(v&&![...sel.options].some(x=>x.value===v)) sel.add(new Option(n||v,v)); sel.value=v; });}
   $('devices').innerHTML='';(o.devices||[]).forEach(addDevice);
   ready=[...new Set(splitBuses(o.ready||[]))];renderReady();
   spare=[...new Set(splitBuses(o.spare||[]))];renderSpare();
@@ -843,9 +869,17 @@ function validate(o){
   if(!$('ackFrom').checked)miss.push(t_('mAck'));
   return miss;
 }
+/* تسليم واحد للكراج في الوردية: لو زميلك سلّمها قبلك نقترح تفتح تسليمه وتضيف ملاحظاتك */
+function dupOf(o){ const me=String((SENDER&&SENDER.name)||o.fromName||'').toLowerCase();
+  return load(KEY,[]).find(x=>x.id!==editingId&&x.date===o.date&&shName(x.shift)===shName(o.shift)&&gKey(x.garage)===gKey(o.garage)&&String(x.fromName||'').toLowerCase()!==me); }
+function checkDup(){ const box=$('dupWarn'); if(!box) return; const o=collect(), d=o.garage&&o.date?dupOf(o):null;
+  if(!d){ box.classList.add('hidden'); box.innerHTML=''; return; }
+  box.classList.remove('hidden');
+  box.innerHTML=`<div class="status pending" style="margin:0">👥 ${esc(fmtT('dupMsg',{n:d.fromName||'—',s:shName(d.shift),g:gName(d.garage),t:fmt(d.sentAt)}))} ${d.status==='received'?'— '+esc(t_('dupRecv')):`<button class="btn sm" type="button" onclick="openLog('${d.id}')" style="margin-inline-start:8px">${esc(t_('dupOpen'))}</button>`}</div>`; }
 async function saveAndSend(){
   const log=load(KEY,[]);
   const prev=editingId?log.find(x=>x.id===editingId):null;
+  if(!editingId){ const d0=dupOf(collect()); if(d0&&d0.status!=='received'&&confirm(fmtT('dupMsg',{n:d0.fromName||'—',s:shName(d0.shift),g:gName(d0.garage),t:fmt(d0.sentAt)})+'\n\n'+t_('dupAsk'))){ openLog(d0.id); return; } }
   if(prev&&prev.status==='received'){openSheet(prev);toast(t_('tIsReceived'));return}
   const o=collect();const miss=validate(o);
   if(miss.length){toast(t_('tMissing')+miss.join(LANG==='en'?', ':'، '));return}
@@ -876,7 +910,7 @@ function docHTML(o,{tap=false}={}){
   <table class="kv">
     <tr><th>${t_('lDate')}</th><td>${esc(o.date)}</td><th>${t_('lTime')}</th><td>${esc(o.time)}</td></tr>
     <tr><th>${t_('lShift')}</th><td>${esc(shName(o.shift))}</td><th>${t_('lLoc')}</th><td>${esc(gName(o.garage))}</td></tr>
-    <tr><th>${t_('dFrom')}</th><td>${who(o.fromName,o.fromId)}</td><th>${t_('dTo')}</th><td>${st?who(o.receivedName,o.receivedId):who(o.toName,o.toId)}</td></tr>
+    <tr><th>${t_('dFrom')}</th><td>${who(o.fromName,o.fromId)}${o.fromMateName?' + '+who(o.fromMateName,o.fromMateId):''}</td><th>${t_('dTo')}</th><td>${st?who(o.receivedName,o.receivedId)+(o.receivedMateName?' + '+who(o.receivedMateName,''):''):who(o.toName,o.toId)+(o.toMateName?' + '+who(o.toMateName,o.toMateId):'')}</td></tr>
   </table>
   <div class="dsec">${t_('dDevices')} (${devs.reduce((s,d)=>s+(+d.qty||0),0)})</div>
   <table class="tb"><tr><th>${t_('lDev')}</th><th style="width:12%">${t_('lQty')}</th><th style="width:16%">${t_('lStatus')}</th><th>${t_('lNote')}</th></tr>
@@ -957,7 +991,7 @@ function waLink(){
   const o=current?.rec;if(!o)return;const link=confirmLink(o.id);
   const L=[t_('waHead'),`📅 ${o.date} | ${shiftLbl(o.shift)} | ⏰ ${o.time}`];
   if(o.garage)L.push(`📍 ${gName(o.garage)}`);
-  L.push(`👤 ${t_('waFrom')}: ${o.fromName||'—'}${o.fromId?' ('+o.fromId+')':''}`,'');
+  L.push(`👤 ${t_('waFrom')}: ${o.fromName||'—'}${o.fromId?' ('+o.fromId+')':''}${o.fromMateName?' + '+o.fromMateName:''}`,'');
   L.push(`✅ ${t_('waReady')}: ${o.ready.length}   🅿️ ${t_('waSpare')}: ${(o.spare||[]).length}   🔧 ${t_('waBroken')}: ${o.broken.length}   📱 ${t_('waDev')}: ${o.devices.reduce((s,d)=>s+d.qty,0)}`);
   if(o.broken.length)o.broken.forEach(b=>L.push(`• ${b.bus} — ${b.fault||'—'} — ${L_(BROKEN_EN,b.status)}`));
   if((o.support||[]).length){L.push('',`🛠 ${t_('waSup')}: ${o.support.length}`);o.support.forEach(x=>L.push(`• ${x.duty} — ${x.brokenBus} ← ${x.supBus}${x.note?' — '+x.note:''}`))}
@@ -997,6 +1031,8 @@ function renderConfirm(){
     const me=meDispatcher();
     $('cfName').value=$('cfName').value||(me?me[1]:r.toName)||'';$('cfId').value=$('cfId').value||(me?me[0]:r.toId)||'';
     syncPerson('cfSel','cfName','cfId','cfNameWrap');
+    const cm=$('cfMateSel'); if(cm&&!cm.value){ const v=mateId(r.toMateName)||''; const myN=(me?me[1]:'').toLowerCase();
+      const att=ATT_MATES.find(x=>x.n.toLowerCase()!==myN&&mateId(x.n)); cm.value=(v&&mateName(v).toLowerCase()!==myN)?v:(att?mateId(att.n):''); }
   }
 }
 async function doConfirm(){
@@ -1005,7 +1041,8 @@ async function doConfirm(){
   if(!$('cfAck').checked){toast(t_('tAck'));return}
   const b=$('cfBtn');b.disabled=true;b.textContent=t_('confirming');
   try{
-    const j=await cloudPost({action:'confirm',id:cfRec.id,name,empId:$('cfId').value.trim(),note:$('cfNote').value.trim()});
+    const cmv=$('cfMateSel').value;
+    const j=await cloudPost({action:'confirm',id:cfRec.id,name,empId:$('cfId').value.trim(),note:$('cfNote').value.trim(),mateName:cmv?mateName(cmv):'',mateId:cmv&&!/^u:/.test(cmv)?cmv:''});
     cfRec=j.record;renderConfirm();window.scrollTo({top:0,behavior:'smooth'});
     // احتياط: نسجّل الاستلام في «سجل النشاط» من البرنامج نفسه عشان الإحصائيات ما تعتبره «بانتظار»
     // (لو الـ Apps Script سجّله بعد، صفحات الإحصائيات تحسبه مرة وحدة)
@@ -1050,7 +1087,7 @@ function renderLog(){
     const st=o.status==='received'?`<span class="badge ok">${t_('bReceived')} ${esc(fmt(o.receivedAt))}</span>`:o.pending?`<span class="badge bad">${t_('bNotUploaded')}</span>`:`<span class="badge warn">${t_('bWaiting')}</span>`;
     return `<div class="log-item">
     <div><b>${esc(o.date)} — ${esc(shiftLbl(o.shift))}</b> ${o.garage?'· '+esc(gName(o.garage)):''}
-      <div class="meta">${esc(o.fromName||'—')} ${LANG==='en'?'→':'←'} ${esc(o.receivedName||o.toName||'—')} · ${esc(o.time||'')}</div>
+      <div class="meta">${esc(o.fromName||'—')}${o.fromMateName?' + '+esc(o.fromMateName):''} ${LANG==='en'?'→':'←'} ${esc(o.receivedName||o.toName||'—')}${(o.receivedMateName||o.toMateName)?' + '+esc(o.receivedMateName||o.toMateName):''} · ${esc(o.time||'')}</div>
       <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${st}<span class="badge">${t_('bReady')} ${(o.ready||[]).length}</span><span class="badge">${t_('bSpare')} ${(o.spare||[]).length}</span><span class="badge">${t_('bBroken')} ${(o.broken||[]).length}</span></div></div>
     <div class="row"><button class="btn light sm" onclick="pdfLog('${o.id}')">PDF</button><button class="btn light sm nw-w" onclick="openLog('${o.id}')">${t_('open')}</button><button class="btn danger sm nw-d" onclick="delLog('${o.id}')">${t_('del')}</button></div>
   </div>`}).join(''):`<p class="hint">${t_('noLog')}</p>`);
@@ -1098,6 +1135,8 @@ function showTab(t,fromHash){if(t===TAB_NOW&&fromHash)return;TAB_NOW=t;
 const params=new URLSearchParams(location.search);
 const confirmId=params.get('confirm');
 setupPeople();initSender();applyLang();loadMates();loadShifts();
+['date','shift'].forEach(id=>$(id).addEventListener('change',checkDup)); setTimeout(()=>{ checkDup(); loadAttMates(); },1500);
+document.querySelectorAll('select.mateSel').forEach(x=>x.addEventListener('change',()=>{ if(x.id!=='cfMateSel') update(); }));
 window.addEventListener('storage',e=>{if(e.key!=='hubLang')return;LANG=e.newValue==='en'?'en':'ar';applyLang();
   if(cfRec&&!$('cfBody').classList.contains('hidden'))renderConfirm();
   if(!$('logView').classList.contains('hidden'))renderLog();cloudStatus();if(editingId)showFormStatus(load(KEY,[]).find(x=>x.id===editingId));});
