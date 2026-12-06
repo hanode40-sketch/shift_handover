@@ -513,7 +513,9 @@ const SH_LEG={'الأولى':'A (00:00–08:00)','الثانية':'B (08:00–16
 let SHIFTS=load('sh_shifts1',null)||[{id:'s1',name:'A',start:'00:00',end:'08:00',g:[],on:1},{id:'s2',name:'B',start:'08:00',end:'16:00',g:[],on:1},{id:'s3',name:'C',start:'16:00',end:'00:00',g:[],on:1}];
 const shVal=x=>x.name+' ('+x.start+'–'+x.end+')';
 const shHm=x=>{const p=String(x).split(':');return (+p[0]||0)*60+(+p[1]||0)};
-function shiftsForG(){ const g=gKey($('garage')?$('garage').value:''); return SHIFTS.filter(x=>x.on&&(!x.g||!x.g.length||!g||x.g.map(gKey).includes(g))); }
+// ورديات الكراج: لو له ورديات خاصة يستخدمها هي بس — وإلا العامة (بدون كراج)
+function shiftsForG(){ const g=gKey($('garage')?$('garage').value:''), L=SHIFTS.filter(x=>x.on), own=g?L.filter(x=>x.g&&x.g.length&&x.g.map(gKey).includes(g)):[];
+  return own.length?own:L.filter(x=>!x.g||!x.g.length); }
 function shiftNow(){ const d=new Date(), m=d.getHours()*60+d.getMinutes(); let best=null;
   shiftsForG().forEach(x=>{ const a=shHm(x.start), b=shHm(x.end), dur=((b-a+1440)%1440)||1440, into=(m-a+1440)%1440; if(into<dur&&(!best||into<best.into)) best={into,v:shVal(x)}; });
   return best?best.v:(shiftsForG()[0]?shVal(shiftsForG()[0]):''); }
