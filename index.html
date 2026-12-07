@@ -635,7 +635,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),Math.max(2600,String(m).length*90))}
 const opts=(list,sel,map)=>list.map(s=>`<option value="${esc(s)}" ${s===sel?'selected':''}>${esc(map?L_(map,s):s)}</option>`).join('');
 const fmt=iso=>{if(!iso)return '';try{return new Date(iso).toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
 
@@ -1050,7 +1050,9 @@ async function doConfirm(){
     // (لو الـ Apps Script سجّله بعد، صفحات الإحصائيات تحسبه مرة وحدة)
     if(!j.already&&window.NWAuth&&NWAuth.log){try{NWAuth.log('استلام وردية',cfRec.id,[cfRec.date,shName(cfRec.shift),gName(cfRec.garage)].filter(Boolean).join(' · '),'shift')}catch(_){}}
     toast(j.already?t_('tAlready'):t_('tConfirmed'));
-  }catch(e){toast(e.message==='AUTH'?t_('tAuthConfirm'):t_('tConfirmFail'));b.disabled=false;b.textContent=t_('cfBtn')}
+  }catch(e){ // نعرض سبب الرفض الحقيقي من السيرفر (مثل: لا يمكنك استلام تسليمك بنفسك / لكراج آخر / صلاحية)
+    const m=String(e&&e.message||'').replace(/^Error:\s*/,'');
+    toast(m==='AUTH'?t_('tAuthConfirm'):(m&&!/Failed to fetch|NetworkError|Load failed|JSON/i.test(m)?t_('tConfirmFail').split('—')[0].trim()+': '+m:t_('tConfirmFail')));b.disabled=false;b.textContent=t_('cfBtn')}
 }
 
 /* ---------- New / copy / defaults ---------- */
