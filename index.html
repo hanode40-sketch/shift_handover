@@ -652,7 +652,8 @@ function setGarage(v){
 }
 
 /* ---------- الكراج حسب المستخدم المسجّل ---------- */
-const gKey=v=>String(v||'').replace(/كراج/g,'').split('/')[0].trim();
+const G_AL=[[/خميس|khamis|mushai?y?t/i,'خميس مشيط'],[/شمي?سي|شميسى|shuma?y?i?si|shmeisi/i,'الشميسي'],[/رياض|riyadh/i,'الرياض'],[/تبوك|tabuk/i,'تبوك'],[/مدين|madin|medin/i,'المدينة'],[/جازان|جيزان|jazan|jizan/i,'جازان'],[/بشائر|bashay/i,'البشائر'],[/بريد|buray|قصيم|qassim/i,'بريدة'],[/حائل|hail|hael/i,'حائل'],[/غرب|west/i,'الغربية']];   // اسم الكراج الموحّد
+const gKey=v=>{ const p=String(v||'').replace(/كراج|garage|depot/gi,'').split(/[\/|]/).map(t=>t.trim()).filter(Boolean), all=p.join(' '); if(!all) return ''; const m=G_AL.find(x=>x[0].test(all)); return m?m[1]:p[0].replace(/\s+/g,' '); };
 function myGarages(){return ((window.NWAuth&&NWAuth.garages)||[]).map(gKey).filter(Boolean)}
 function garageAllowed(v){const G=myGarages();return !G.length||G.includes(gKey(v))}
 function applyGarageLock(){
