@@ -862,7 +862,7 @@ async function syncFromCloud(){
 let CLOUD_ERR='';
 function confirmLink(id){
   if(!cloudUrl()||!/^https?:/.test(location.protocol))return '';
-  return location.origin+location.pathname+'?confirm='+encodeURIComponent(id)+'&s='+encodeURIComponent(cloudUrl());
+  const u=cloudUrl();return location.origin+location.pathname+'?confirm='+encodeURIComponent(id)+(u===SCRIPT_URL_DEFAULT?'':'&s='+encodeURIComponent(u));
 }
 
 /* ---------- Save & send ---------- */
