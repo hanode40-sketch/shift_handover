@@ -1000,7 +1000,7 @@ function waLink(){
   if((o.support||[]).length){L.push('',`🛠 ${t_('waSup')}: ${o.support.length}`);o.support.forEach(x=>L.push(`• ${x.duty} — ${x.brokenBus} ← ${x.supBus}${x.note?' — '+x.note:''}`))}
   if(o.notes)L.push('',`📝 ${o.notes}`);
   L.push('',link?`${t_('waTap')}\n${link}`:`(${t_('waNoLink')} — ${!cloudUrl()?t_('waNoDrive'):t_('waOpenGh')})`);
-  window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank');
+  window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(L.join('\n')),'_blank');   // wa.me يخرب الإيموجي في بعض الجوالات
 }
 
 /* ---------- Confirm view (receiver) ---------- */
