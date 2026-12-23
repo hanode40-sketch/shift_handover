@@ -238,7 +238,7 @@ html[data-theme="dark"] .wzbar{background:rgba(11,18,32,.88)}
 
   <div class="tabs" id="tabs">
     <button id="tabForm" class="active nw-w" onclick="startNew()" data-i="newTab">تسليم جديد</button>
-    <button id="tabLog" onclick="showTab('log')" data-i="logTab">سجل التسليمات</button>
+    <button id="tabLog" onclick="showTab('log')" data-i="logTab">سجل تسليم الورديات</button>
   </div>
 
 <!-- ================= FORM ================= -->
@@ -362,7 +362,7 @@ html[data-theme="dark"] .wzbar{background:rgba(11,18,32,.88)}
 <!-- ================= LOG ================= -->
 <section id="logView" class="hidden">
   <div class="card">
-    <div class="sec"><b data-i="logTitle">سجل التسليمات</b><span class="act badge" id="logCount">0</span></div>
+    <div class="sec"><b data-i="logTitle">سجل تسليم الورديات</b><span class="act badge" id="logCount">0</span></div>
     <div class="row" style="margin-bottom:16px"><input id="logSearch" data-ph="phSearch" placeholder="بحث بالاسم أو رقم الحافلة أو التاريخ" oninput="renderLog()"></div>
     <div id="logList"></div>
     <p class="hint" id="logHint"></p>
@@ -430,7 +430,7 @@ const URL_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
 /* ====== اللغة: تتبع اختيار الصفحة الرئيسية (hubLang) ====== */
 let LANG=(()=>{try{return localStorage.getItem('hubLang')==='en'?'en':'ar'}catch(e){return 'ar'}})();
 const I18N={
-ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم واستلام الوردية',subtitle:'',newTab:'تسليم جديد',logTab:'سجل التسليمات',
+ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم واستلام الوردية',subtitle:'',newTab:'تسليم جديد',logTab:'سجل تسليم الورديات',
  linkWarn:'⚠️ البرنامج غير مربوط بـ Google Drive على هذا الجهاز — تأكيد الاستلام ما يشتغل',linkNow:'ربط الآن',
  lDate:'التاريخ',lTime:'الوقت',lShift:'الوردية',lLoc:'الموقع',pickLoc:'اختر الموقع',otherLoc:'أخرى…',phLoc:'اكتب الموقع',copyLast:'↺ نسخ من آخر تسليم',
  stReady:'باص جاهز',stBroken:'باص متعطل',stDev:'جهاز',s1:'1- بيانات المرحّلين',lFrom:'المرحّل المسلِّم',lEmpId:'الرقم الوظيفي',phAuto:'يُعبّى تلقائياً',
@@ -438,7 +438,7 @@ ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم وا�
  s2:'2- الأجهزة',addDev:'+ إضافة جهاز',s3:'3- الباصات الجاهزة',lBus:'رقم الحافلة',phReady:'رقم الحافلة — أكثر من رقم افصل بمسافة أو شرطة',add:'إضافة',
  sSpare:'4- حافلات الاسبير المتواجدة',stSpare:'اسبير',hintSpare:'الحافلات الاحتياطية الموجودة في الكراج وغير مخصصة لرحلة.',dSpare:'حافلات الاسبير',waSpare:'اسبير',bSpare:'اسبير',tInOther:'موجودة في قائمة أخرى: ',s4:'5- الباصات المتعطلة',addBus:'+ إضافة باص متعطل',hintMove:'"نقل للجاهزة" يحذف الباص من المتعطلة ويضيفه للجاهزة.',s5:'7- ملاحظات',phNotes:'ملاحظات، مهام معلّقة، تعليمات للوردية القادمة...',sSup:'6- بلاغات حافلات الإسناد المفتوحة',supLoading:'جاري تحميل البلاغات...',supRefresh:'↻ تحديث',supOpenLog:'📝 فتح سجل حافلات الإسناد',hintSup:'البلاغات اللي ما انغلقت تنتقل تلقائياً للوردية القادمة كمهام مفتوحة — اكتب آخر وضع لكل بلاغ في الملاحظة.',supNone:'✅ ما فيه بلاغات حافلات إسناد مفتوحة',supFail:'تعذّر تحميل البلاغات — اضغط تحديث',supNoSrv:'بلاغات حافلات الإسناد غير مفعّلة في السيرفر بعد',supBroken:'المتعطلة',supSup:'الإسناد',supSince:'التعطل',supArr:'وصلت الموقع',supNotArr:'لم تصل بعد',supBy:'فتحه',supPh:'آخر وضع للبلاغ (اختياري) — مثلاً: بانتظار السطحة',dSup:'بلاغات حافلات الإسناد المفتوحة',dDuty:'الواجب',dState:'الوضع',waSup:'بلاغ إسناد مفتوح',supOther:'بلاغات مفتوحة في كراجات أخرى',
  s6:'8- التأكيد',ackFrom:'أقر أنا المسلِّم بصحة البيانات أعلاه وتسليمها للوردية القادمة',hintPdf:'بعد الحفظ يطلع ملف PDF ترسله للمستلِم. أول ما يفتحه ويضغط على أي مكان فيه، ينفتح البرنامج ويأكد الاستلام، وينحفظ اسمه ووقت الاستلام.',
- send:'حفظ وإرسال التسليم',newBtn:'تسليم جديد',logTitle:'سجل التسليمات',phSearch:'بحث بالاسم أو رقم الحافلة أو التاريخ',exportCsv:'⬇️ تقرير Excel',xHand:'التسليمات',xBroken:'الباصات المتعطلة',xSup:'بلاغات الإسناد',xSupN:'بلاغات إسناد مفتوحة',xName:'تقرير_تسليم_الورديات.xlsx',xFail:'تعذّر إنشاء ملف Excel — تأكد من الإنترنت',
+ send:'حفظ وإرسال التسليم',newBtn:'تسليم جديد',logTitle:'سجل تسليم الورديات',phSearch:'بحث بالاسم أو رقم الحافلة أو التاريخ',exportCsv:'⬇️ تقرير Excel',xHand:'التسليمات',xBroken:'الباصات المتعطلة',xSup:'بلاغات الإسناد',xSupN:'بلاغات إسناد مفتوحة',xName:'تقرير_تسليم_الورديات.xlsx',xFail:'تعذّر إنشاء ملف Excel — تأكد من الإنترنت',
  driveTitle:'ربط Google Drive',lScript:'رابط Google Apps Script (Web App)',save:'حفظ',hintDrive:'الربط ضروري لتأكيد الاستلام: التسليم ينحفظ على Drive، والمستلِم يأكد من جواله على نفس السجل.',
  cfLoading:'جاري تحميل التسليم...',cfTitle:'تأكيد الاستلام',lCfName:'اسم المستلِم',phMyName:'اكتب اسمك',lCfNote:'ملاحظة (اختياري)',phCfNote:'مثال: الجهاز اللاسلكي ناقص بطارية',
  cfAck:'راجعت التسليم واستلمت الوردية بما فيها',cfBtn:'✓ تأكيد الاستلام',sheetSaved:'✓ تم حفظ التسليم',sheetReceived:'✓ تسليم مستلم',preparing:'جاري تجهيز ملف PDF...',
@@ -451,7 +451,7 @@ ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم وا�
  tBadUrl:'الرابط لازم يكون من script.google.com وينتهي بـ /exec',tLinked:'تم الربط — جاري تحميل السجل',tUnlinked:'تم إلغاء الربط',linked:'مربوط',notLinked:'غير مربوط',
  hintOn:'السجل محفوظ على Google Drive ومشترك بين الأجهزة.',hintOff:'غير مربوط بـ Drive — تأكيد الاستلام ما يشتغل بدون الربط.',err:'خطأ',tCloudFail:'تعذّر الاتصال بـ Drive — يُعرض السجل المحلي',
  mDate:'التاريخ',mLoc:'الموقع',mFrom:'اسم المسلِّم',mAck:'إقرار المسلِّم (القسم 7)',tIsReceived:'هذا التسليم مستلم — لا يمكن تعديله',tMissing:'ناقص: ',
- cNoDrive:'البرنامج غير مربوط بـ Google Drive على هذا الجهاز.\nالتسليم بيُحفظ هنا فقط، والملف بيطلع بدون رابط تأكيد الاستلام.\n\nتكمل كذا؟ (للربط: تبويب سجل التسليمات ← ربط Google Drive)',
+ cNoDrive:'البرنامج غير مربوط بـ Google Drive على هذا الجهاز.\nالتسليم بيُحفظ هنا فقط، والملف بيطلع بدون رابط تأكيد الاستلام.\n\nتكمل كذا؟ (للربط: تبويب سجل تسليم الورديات ← ربط Google Drive)',
  saving:'جاري الحفظ...',tAuthSave:'انتهت مدة الدخول — سجّل دخول ثم اضغط حفظ مرة ثانية',tAlready:'هذا التسليم مستلم مسبقاً',tLocalOnly:'حُفظ على الجهاز فقط — تعذّر الوصول لـ Drive',
  tapHere:'اضغط في أي مكان على هذا الملف لتأكيد الاستلام',dFrom:'المسلِّم',dTo:'المستلِم',dDevices:'الأجهزة',dReady:'الباصات الجاهزة',dBroken:'الباصات المتعطلة',dBus:'الحافلة',
  dFault:'العطل',dNotes:'ملاحظات',dConfirm:'التأكيد',dHanded:'التسليم',dReceipt:'الاستلام',dNoteP:'ملاحظة: ',dWaiting:'بانتظار تأكيد المستلِم',dId:'رقم التسليم',
@@ -1146,7 +1146,7 @@ function showTab(t,fromHash){if(t===TAB_NOW&&fromHash)return;TAB_NOW=t;
   $('formView').classList.toggle('hidden',t!=='form');$('logView').classList.toggle('hidden',t!=='log');
   $('tabForm').classList.toggle('active',t==='form');$('tabLog').classList.toggle('active',t==='log');
   if(t==='log'){renderLog();syncFromCloud()}
-  // «سجل التسليمات» في القائمة الجانبية = #log
+  // «سجل تسليم الورديات» في القائمة الجانبية = #log
   if(!fromHash){const h=t==='log'?'#log':'';if(location.hash!==h){history.replaceState(null,'',location.pathname+location.search+h);window.dispatchEvent(new HashChangeEvent('hashchange'))}}}
 
 const params=new URLSearchParams(location.search);
