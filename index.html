@@ -459,7 +459,7 @@ ar:{pageTitle:'تسليم واستلام الوردية',title:'تسليم وا�
  msgNoDrive:'تنبيه: البرنامج غير مربوط بـ Drive، فالملف بدون رابط تأكيد. اربطه من تبويب السجل.',msgGithub:'تنبيه: رابط التأكيد يشتغل بعد رفع البرنامج على GitHub وفتحه من هناك.',
  pdfFail:'تعذّر إنشاء PDF: ',shareTitle:'تسليم وردية',waHead:'*تسليم واستلام وردية — Northwest Bus*',waShift:'وردية',waFrom:'المسلِّم',waReady:'جاهزة',waBroken:'متعطلة',waDev:'أجهزة',
  waTap:'*لتأكيد الاستلام اضغط هنا:*',waNoLink:'رابط التأكيد غير متاح',waNoDrive:'البرنامج غير مربوط بـ Google Drive على جهاز المسلِّم',waOpenGh:'افتح البرنامج من رابط GitHub',
- cfMissing:'الرابط ناقص — اطلب من المسلِّم إعادة إرسال الملف.',cfNotFound:'ما لقينا هذا التسليم — ممكن انحذف.',cfNet:'تعذّر الاتصال — تأكد من الإنترنت وافتح الرابط مرة ثانية.',cfRetry:'↻ إعادة المحاولة',cfAuth:'لازم تسجّل دخول أولاً — سجّل دخول من الشريط الأحمر ثم اضغط إعادة المحاولة.',cfGarage:'هذا التسليم لكراج غير الكراج المسجّل في حسابك — اطلب من المدير إضافة الكراج لحسابك في شيت المستخدمين.',cfServer:'حدث خطأ في الخادم',
+ cfMissing:'الرابط ناقص — اطلب من المسلِّم إعادة إرسال الملف.',cfNotFound:'ما لقينا هذا التسليم في النظام — غالباً ما انرفع من جوال المسلِّم (النت فصل وقت الإرسال) أو انحذف. اطلب منه يفتح برنامج تسليم الوردية وهو متصل بالنت (يرتفع تلقائياً)، وبعدها اضغط «إعادة المحاولة».',cfNet:'تعذّر الاتصال — تأكد من الإنترنت وافتح الرابط مرة ثانية.',cfRetry:'↻ إعادة المحاولة',cfAuth:'لازم تسجّل دخول أولاً — سجّل دخول من الشريط الأحمر ثم اضغط إعادة المحاولة.',cfGarage:'هذا التسليم لكراج غير الكراج المسجّل في حسابك — اطلب من المدير إضافة الكراج لحسابك في شيت المستخدمين.',cfServer:'حدث خطأ في الخادم',
  cfDoneT:'تم تأكيد الاستلام',cfPdfAfter:'حفظ نسخة PDF بعد الاستلام',tName:'اكتب اسمك',tAck:'أشّر على الإقرار أولاً',confirming:'جاري التأكيد...',tConfirmed:'تم تأكيد الاستلام ✓',
  tAuthConfirm:'انتهت مدة الدخول — سجّل دخول ثم أكّد مرة ثانية',tConfirmFail:'تعذّر التأكيد — حاول مرة ثانية',
  cNew:'بدء تسليم جديد؟ سيتم مسح النموذج الحالي (المحفوظ في السجل لا يتأثر).',tNoLast:'لا يوجد تسليم سابق محفوظ لكراجك',cCopy:'نسخ الأجهزة والباصات من تسليم {d} (وردية {s})؟',
@@ -497,7 +497,7 @@ en:{pageTitle:'Shift Handover',title:'Shift Handover',subtitle:'',newTab:'New ha
  msgNoDrive:'Note: not linked to Drive, so the file has no confirmation link. Link it from the log tab.',msgGithub:'Note: the confirmation link works after the tool is uploaded to GitHub and opened from there.',
  pdfFail:'Could not create PDF: ',shareTitle:'Shift handover',waHead:'*Shift Handover — Northwest Bus*',waShift:'Shift',waFrom:'Sender',waReady:'Ready',waBroken:'Out of service',waDev:'Devices',
  waTap:'*To confirm receipt tap here:*',waNoLink:'Confirmation link not available',waNoDrive:"the tool is not linked to Google Drive on the sender's device",waOpenGh:'open the tool from the GitHub link',
- cfMissing:'The link is incomplete — ask the sender to resend the file.',cfNotFound:"We couldn't find this handover — it may have been deleted.",cfNet:'Connection failed — check your internet and open the link again.',cfRetry:'↻ Try again',cfAuth:'You need to sign in first — sign in from the red bar, then tap Try again.',cfGarage:'This handover belongs to a garage that is not on your account — ask the manager to add it in the users sheet.',cfServer:'Server error',
+ cfMissing:'The link is incomplete — ask the sender to resend the file.',cfNotFound:"We couldn't find this handover — it was probably not uploaded from the sender's phone (no connection when sending) or it was deleted. Ask the sender to open Shift Handover while online (it uploads automatically), then tap Retry.",cfNet:'Connection failed — check your internet and open the link again.',cfRetry:'↻ Try again',cfAuth:'You need to sign in first — sign in from the red bar, then tap Try again.',cfGarage:'This handover belongs to a garage that is not on your account — ask the manager to add it in the users sheet.',cfServer:'Server error',
  cfDoneT:'Receipt confirmed',cfPdfAfter:'Save a PDF copy after receipt',tName:'Type your name',tAck:'Tick the confirmation first',confirming:'Confirming...',tConfirmed:'Receipt confirmed ✓',
  tAuthConfirm:'Session expired — sign in, then confirm again',tConfirmFail:'Could not confirm — try again',
  cNew:'Start a new handover? The current form will be cleared (saved records are not affected).',tNoLast:'No previous handover saved for your garage',cCopy:'Copy devices and buses from the handover of {d} ({s} shift)?',
@@ -850,7 +850,7 @@ function lockSender(){
 }
 async function syncFromCloud(){
   if(!cloudUrl())return false;
-  try{const j=await cloudGet('action=list');
+  try{ await retryPending(); const j=await cloudGet('action=list');
     const local=load(KEY,[]);const ids=new Set(j.items.map(x=>x.id));
     const merged=[...j.items,...local.filter(x=>!ids.has(x.id)&&x.pending)];
     merged.sort((a,b)=>(b.savedAt||'').localeCompare(a.savedAt||''));
@@ -860,6 +860,13 @@ async function syncFromCloud(){
   }catch(e){CLOUD_ERR=String(e&&e.message||e||'?').slice(0,160);renderLog();toast(t_('tCloudFail'));return false}
 }
 let CLOUD_ERR='';
+window.addEventListener('online',()=>{ if(cloudUrl()&&load(KEY,[]).some(x=>x.pending)) syncFromCloud(); });   // رجع النت: نرفع المعلّق
+/* تسليمات ما انرفعت (النت فصل وقت الإرسال): نعيد رفعها تلقائياً — قبل كانت تبقى في الجوال والمستلم يطلع له «ما لقينا هذا التسليم» */
+async function retryPending(){
+  const L=load(KEY,[]); let ch=false;
+  for(const r of L.filter(x=>x.pending)){ try{ const {pending,...rec}=r; await cloudPost({action:'save',record:rec}); r.pending=false; ch=true; }catch(e){ if(String(e&&e.message).includes('received')){ r.pending=false; ch=true; } } }
+  if(ch) store(KEY,L); return L.filter(x=>x.pending).length;
+}
 function confirmLink(id){
   if(!cloudUrl()||!/^https?:/.test(location.protocol))return '';
   const u=cloudUrl();return location.origin+location.pathname+'?confirm='+encodeURIComponent(id)+(u===SCRIPT_URL_DEFAULT?'':'&s='+encodeURIComponent(u));
@@ -990,8 +997,13 @@ function downloadFile(){
   const a=document.createElement('a');a.href=URL.createObjectURL(current.blob);a.download=current.name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
-function waLink(){
-  const o=current?.rec;if(!o)return;const link=confirmLink(o.id);
+async function waLink(){
+  const o=current?.rec;if(!o)return;
+  if(o.pending&&cloudUrl()){   // ما انرفع: نحاول نرفعه قبل ما نرسل الرابط
+    try{ const {pending,...rec}=o; await cloudPost({action:'save',record:rec}); o.pending=false; const l2=load(KEY,[]); const k=l2.findIndex(x=>x.id===o.id); if(k>-1){ l2[k].pending=false; store(KEY,l2); } renderLog(); }
+    catch(e){ alert(LANG==='en'?'⚠️ This handover is not uploaded yet (no connection). Check your internet and try again — do not send the link before it uploads, the receiver will not find it.':'⚠️ التسليم ما انرفع للنظام (ما فيه اتصال). تأكد من النت وجرّب مرة ثانية — لا ترسل الرابط قبل ما ينرفع، المستلم ما بيلقاه.'); return; }
+  }
+  const link=confirmLink(o.id);
   const L=[t_('waHead'),`📅 ${o.date} | ${shiftLbl(o.shift)} | ⏰ ${o.time}`];
   if(o.garage)L.push(`📍 ${gName(o.garage)}`);
   L.push(`👤 ${t_('waFrom')}: ${o.fromName||'—'}${o.fromId?' ('+o.fromId+')':''}${o.fromMateName?' + '+o.fromMateName:''}`,'');
@@ -1011,7 +1023,7 @@ async function initConfirm(id){
   if(!cloudUrl())return fail(t_('cfMissing'));
   try{
     const j=await cloudGet('action=get&id='+encodeURIComponent(id));
-    if(!j.record)return fail(t_('cfNotFound'));
+    if(!j.record)return fail(t_('cfNotFound'),true);
     cfRec=j.record;renderConfirm();
   }catch(e){
     const m=String(e&&e.message||'');
